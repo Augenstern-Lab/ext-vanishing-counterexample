@@ -6,7 +6,7 @@
 
 [Conclusion.lean](Ext12/Conclusion.lean) 的 `Ext12.Explicit.main` 使用 [Explicit.lean](Ext12/Explicit.lean) 固定的有理数代数 $R$。设 $E=\operatorname{Hom}_{\mathbb Q}(R,\mathbb Q)$，作用为 $(r f)(x)=f(rx)$。定理给出
 
-\[
+$$
 \begin{gathered}
 R\text{ 是交换 Artin 局部代数},\quad \dim_{\mathbb Q}R=2\,596\,297,\quad R/\mathfrak m\simeq\mathbb Q,\\
 \mathfrak m^5=0,\qquad \operatorname{Soc}R=\mathfrak m^4,\qquad
@@ -14,7 +14,7 @@ R\text{ 是交换 Artin 局部代数},\quad \dim_{\mathbb Q}R=2\,596\,297,\quad 
 \operatorname{Ext}^1_R(E,R)=\operatorname{Ext}^2_R(E,R)=0,\qquad
 \operatorname{injdim}_R R=\infty.
 \end{gathered}
-\]
+$$
 
 交换环、单位元和代数结构由 [LayerRing.lean](Ext12/LayerRing.lean) 的类型实例实现。上式外还证明了 $R$ 作为自身的模不内射。所有这些性质针对同一个显式 $R$。`Ext12.Explicit.refutation` 直接否定了“前两阶同时消失蕴含自内射维数有限”这一全称命题。取第一层类型宇宙中的有理数例子已足以否定任意域上的断言。
 
@@ -43,10 +43,10 @@ R\text{ 是交换 Artin 局部代数},\quad \dim_{\mathbb Q}R=2\,596\,297,\quad 
 
 令 $F=R^3\twoheadrightarrow E$ 为已验证满射的自由模表示，$K$ 为核，$J\subset R^{3\times 3}$ 为各行各列都属于 $K$ 的矩阵空间。取
 
-\[
+$$
   \pi:K\otimes_R K\longrightarrow J,\qquad
   x\otimes y\longmapsto(x_i y_j)_{i,j}.
-\]
+$$
 
 [HomologyExt.lean](Ext12/HomologyExt.lean) 从短正合列的 Ext 长正合列证明维数移位，包括连接映射前后的正合性。[HomologyRows.lean](Ext12/HomologyRows.lean) 证明一阶消失等价于 $\pi$ 满射，二阶消失等价于 $\pi$ 单射。这里验证的是实际的第二阶导出函子，完全避开了截短自由分解带来的边界问题。
 
@@ -54,9 +54,9 @@ R\text{ 是交换 Artin 局部代数},\quad \dim_{\mathbb Q}R=2\,596\,297,\quad 
 
 置 $N=2\,596\,297$，$M=N^4$。按 [Explicit.lean](Ext12/Explicit.lean) 的三个下标区间给全部参数编号，依次取
 
-\[
+$$
  a_i=(10^{80M})^{(2M+1)^i},\qquad i\ge0.
-\]
+$$
 
 [Digits.lean](Ext12/Digits.lean) 和 [Minors.lean](Ext12/Minors.lean) 用整系数多项式控制非零子式。单个条目的总次数至多 2，系数绝对值之和至多 $10^{41}$。对秩不超过 $M$ 的专门点，取相应阶的非零子式，进位制编码区分其单项式，大底数保证非零取值。因而指定参数处秩至少等于该专门点处的秩。对同一固定源空间，核维数的不等号方向相反。各次实际使用的矩阵与相应线性映射分别核对。
 
@@ -66,10 +66,10 @@ R\text{ 是交换 Artin 局部代数},\quad \dim_{\mathbb Q}R=2\,596\,297,\quad 
 
 [TopTensor.lean](Ext12/TopTensor.lean)、[Capture.lean](Ext12/Capture.lean) 和 [Upper.lean](Ext12/Upper.lean) 直接在 $R$ 上处理 $K\otimes_R K$ 的对偶。含最高层因子的张量为零。先记录第四次的两组有序型，限制到它们的核后再记录第三次的两组有序型，此时扰动项消失。余下由第一层向量的两个输入决定。上界为
 
-\[
+$$
  \dim(K\otimes_R K)\ \le\ 21 + 11\,547\,648 + 1\,323^2
  =13\,297\,998.
-\]
+$$
 
 第三次估计见 [SampleRange.lean](Ext12/SampleRange.lean)。第四次估计中，[FourthRank.lean](Ext12/FourthRank.lean) 先对固定的坐标方程组证明上界 21。[MidBasis.lean](Ext12/MidBasis.lean) 证明 4,667,103 个坐标确为对偶基。[Forms.lean](Ext12/Forms.lean) 提供每一对型的坐标表示。[MidAction.lean](Ext12/MidAction.lean) 验证单个块的乘法公式。[Fourth.lean](Ext12/Fourth.lean) 由平衡恒等式和块配对的非退化性推出坐标方程，故实际解空间包含在坐标解空间的线性像中。这个包含方向就足以给出上界。
 

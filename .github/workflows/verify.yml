@@ -18,7 +18,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y elan zstd
-          elan toolchain install "$(cat lean-toolchain)"
+          elan toolchain install "$(tr -d '\r\n' < lean-toolchain)"
           lake exe cache get
       - name: Check proofs and single-threaded kernel replay
         run: python3 -B scripts/verify_lean.py --threads 3

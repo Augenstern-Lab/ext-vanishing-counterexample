@@ -3,6 +3,7 @@ message: "Cite this software by project name and version. Augenstern is the Expe
 type: "software"
 title: "ext-vanishing-counterexample"
 version: "0.1.0"
+repository-code: "https://github.com/Augenstern-Lab/ext-vanishing-counterexample"
 authors: [{"name": "ext-vanishing-counterexample project"}]
 contact: [{"alias": "Augenstern"}]
 license: "Apache-2.0"

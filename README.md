@@ -32,7 +32,12 @@ Read Lemma 2.1, §§3–8 through the proof of Theorem 1.1 and Proposition 9.1. 
 
 The [complete type](docs/STATEMENT.md) of `rational_witness` uses Mathlib objects. It obtains the witness from `Ext12.Explicit.main`. The wrapper checks the formulation and module action and shares the original proof. The earlier build, axiom audit and kernel replay apply to the byte-identical Lean inputs in this release. The final packaging pass rechecked hashes and rebuilt the papers.
 
-The [formalization map](FORMALIZATION_MAP.md) distinguishes the fixed rational example from the manuscript arguments about higher degrees, smaller examples, families, Loewy length and the [characteristic-two supplement](paper/characteristic_two.pdf). The [numerical checks](experiments/README.md) cover selected finite calculations.
+| Scope | Verification status |
+|---|---|
+| Fixed rational counterexample (Theorem 1.1) | Fully formalized in Lean, including both Ext vanishings and infinite self-injective dimension. |
+| Generalizations and related results | Manuscript proofs. The [formalization map](FORMALIZATION_MAP.md) gives the status of higher degrees, smaller examples, families, Loewy length and the [characteristic-two supplement](paper/characteristic_two.pdf). |
+| [Numerical checks](experiments/README.md) | Exact computations verify selected finite cases. They do not establish the general results. |
+| Independent human expert review | Pending. The [AI audit](AUDIT_SUMMARY.md) does not constitute peer review. |
 
 ## Verify a copy
 
