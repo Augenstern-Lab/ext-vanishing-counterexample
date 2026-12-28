@@ -1,5 +1,12 @@
 # 两阶 Ext 同时消失的非 Gorenstein 交换局部代数
 
+[![Verify the rational example](https://github.com/Augenstern-Lab/ext-vanishing-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Augenstern-Lab/ext-vanishing-counterexample/actions/workflows/verify.yml)
+[![Lean 4.37.1](https://img.shields.io/badge/Lean-4.37.1-5B5BD6)](Lean/lean-toolchain)
+[![Latest release](https://img.shields.io/github/v/release/Augenstern-Lab/ext-vanishing-counterexample)](https://github.com/Augenstern-Lab/ext-vanishing-counterexample/releases/latest)
+[![Code under Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue)](LICENSE)
+[![Docs under CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-green)](LICENSE-CC-BY-4.0)
+[![Citation in CFF format](https://img.shields.io/badge/Citation-CFF-8A2BE2)](CITATION.cff)
+
 **Independent AI Mathematics Research Project · v0.1.0**  
 Augenstern · Experiment Organizer & Project Maintainer · 联系渠道为 GitHub Issues
 
@@ -27,6 +34,8 @@ Augenstern 发起并协调实验，负责项目维护与发布。GPT 通过 Open
 ## 阅读与复核
 
 先看[最终定理](Lean/Ext12/Conclusion.lean)和[独立陈述](Lean/RationalWitness.lean)。后者使用 Mathlib 对象直接表达存在性，证明依赖前者。完整类型、实例及公理见[说明](docs/STATEMENT.md)。本版复核了源码哈希，沿用此前对相同 Lean 输入的构建、公理检查和内核重放结果，详见[审计摘要](AUDIT_SUMMARY.md)。
+
+针对 v0.1.0（提交 `60e8807`）的[首次 GitHub Actions 验证](https://github.com/Augenstern-Lab/ext-vanishing-counterexample/actions/runs/52285772934)已通过，涵盖 Lean 证明检查、内核重放和有限计算。
 
 在仓库根目录用 Python 3.10 或更新版本运行第一条命令即可离线检查文件。其余步骤需要 Git、elan 与锁定依赖。首次获取依赖需要网络。
 
