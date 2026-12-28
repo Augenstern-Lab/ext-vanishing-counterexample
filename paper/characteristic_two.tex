@@ -1,0 +1,189 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% https://creativecommons.org/licenses/by/4.0/
+% Original report text and TeX, to the extent the project can license them.
+% Third-party material retains its own terms. See THIRD_PARTY_NOTICES.md.
+% Augenstern | Experiment Organizer & Project Maintainer | GitHub Issues
+% Independent AI Mathematics Research Project | v0.1.0
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Soc}{Soc}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\Mat}{\mathrm{Mat}}
+\setlength{\emergencystretch}{2em}
+\title{The characteristic-two obstruction in Loewy length five}
+\hypersetup{pdfauthor={},pdfcreator={LaTeX},
+ pdfsubject={AI-generated report. Experiment organized and maintained by Augenstern. Independent human expert review pending.},
+ pdfkeywords={Ext, commutative algebra, AI-generated research, CC BY 4.0, v0.1.0},
+ pdfcreationdate={},pdfmoddate={}}
+\hypersetup{pdftitle={The characteristic-two obstruction in Loewy length five}}
+\author{\small\textit{An AI-generated mathematical research report}\\[-1pt]
+\small Augenstern \enspace\textbar\enspace Experiment Organizer \& Project Maintainer\\[-1pt]
+\small Manuscript by GPT via OpenAI Codex. This note is outside the Lean proof.}
+\date{\small Independent human expert review pending.\quad v0.1.0\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+
+This is a supplementary argument to \emph{Two vanishing extensions of the canonical module of a non-Gorenstein Artin local algebra}. We use its tensor criterion, type-two observation and short-ring proposition. The argument here applies to filtered algebras, including those with socle elements outside the last radical layer.
+
+This companion note is a manuscript proof outside the verified Lean
+statement. The hypothesis is $\m^5=0$, including shorter rings.
+No conclusion here is asserted for longer rings. The module action is
+$(a\lambda)(x)=\lambda(ax)$. The tensor criterion and the short-ring
+result used below are Lemma 2.1 and Proposition 2.2 of the main paper.
+
+\begin{theorem}
+Let $R$ be a finite-dimensional commutative local algebra over a field $k$ of characteristic two, $\m^5=0$, and $E=\operatorname{Hom}_k(R,k)$. If $\Ext^1_R(E,R)=\Ext^2_R(E,R)=0$, then $R$ is Gorenstein.
+\end{theorem}
+
+\section{A bound for alternating matrices}
+
+We record a linear algebra estimate over any field. Write $p=\binom{t+1}2$ and $q=\binom t2$ for $t\ge3$.
+
+\begin{lemma}\label{lem:rank}
+Let $L_1,\ldots,L_t:A\to A^\vee$ be symmetric maps, and put
+$a=\dim A-\dim\bigcap_i\ker L_i$.
+On alternating $t$ by $t$ matrices over $A$ (zero diagonal in every characteristic), consider the map
+\[
+   (u_{ij})\longmapsto \left(\sum_j L_j u_{ij}\right)_i .
+\]
+Its rank is at least $c a$, where $c=t/2-1/(t+1)$.
+\end{lemma}
+\begin{proof}
+We may pass to an infinite extension and quotient by the common radical. Choose a generic basis in the $t$ input labels. This change of basis acts by congruence on the matrix space and does not change the rank in the statement. Put $a_i=\dim(\im L_1+\cdots+\im L_i)$ in this basis, with $a_1=r$ the generic rank and $a_t=a$. The sums for any subset of $i$ generic labels have the same dimension, so submodularity makes the sequence concave. Adding one row and column at a time, the new last row of the output projects onto the sum of the preceding images, whereas the old outputs have zero last row. Thus the rank is at least
+\[
+ \sum_{i=1}^{t-1}a_i\ \ge\ \frac{t r+(t-2)a}{2}.
+\]
+
+In a basis splitting the radical of $L_1$, write
+\[
+ L_1=\begin{pmatrix}J&0\\0&0\end{pmatrix},
+ \qquad L_i=\begin{pmatrix}P_i&Q_i\\Q_i^{\mathsf T}&D_i\end{pmatrix}
+\]
+with $J$ invertible of size $r$. For an indeterminate $z$, the rank of $L_1+zL_i$ is at most $r$. The Schur complement gives $D_i=0$ and $Q_i^{\mathsf T}J^{-1}Q_i=0$ by comparing coefficients of $z,z^2$. The image of $Q_i$ is totally isotropic for a nondegenerate bilinear form, so has dimension at most $r/2$. The maps $Q_i$ for $i\ge2$ have zero joint kernel on the radical of $L_1$. Hence $a-r\le(t-1)r/2$, or $r\ge2a/(t+1)$. Substitution proves the claim.
+\end{proof}
+
+\section{Layer estimates}
+
+Let $l=R/\m$, $S=\Soc R$, $t=\dim_l S$, $T=E/\m E$. Unless indicated otherwise, dimensions and duals of layer spaces are over $l$. Fix an identification $\Soc E\simeq l$. Multiplication identifies $S$ with $T^\vee$ because the dimensions agree and an element of $S$ killing $T$ kills $E$. Write $\ell$ for length. Set $Z_i=0:_E\m^i$. Then $Z_i/Z_{i-1}$ is dual to $\m^{i-1}/\m^i$, using multiplication into $\Soc E$. This uses length duality and needs no coefficient field inside $R$.
+
+Suppose both groups vanish and $R$ is not Gorenstein. We can assume $t\ge3$ and $\m^4\ne0$ by the type-two and short-ring arguments in the main paper. Take a minimal cover $F=R^t\to E$ with kernel $K$. Denote by $\lambda_i$ its chosen images. The tensor criterion gives the flip-equivariant isomorphism
+\[
+ K\otimes_R K\xrightarrow{\sim} J
+ = (K\otimes_R F)\cap(F\otimes_R K)\subseteq \Mat_t(\m^2).
+\]
+The intersection is in $F\otimes_R F$. Define
+\[
+ V=\m/\m^2,\quad A=\m^2/\m^3,\quad B=\m^3/(\m^3\cap S),
+ \qquad (e,f,g)=(\dim V,\dim A,\dim B).
+\]
+Products give $V\times B\to\m^4\subset S$ and $A\times A\to\m^4$. Taking their $t$ components gives maps $M_i:V\to B^\vee$ and symmetric maps $L_i:A\to A^\vee$. Put $a=\dim A-\dim\bigcap\ker L_i$ and $d=f-a$. The joint pairing has zero radical on the $B$ side, by the definition of $B$. Hence the map $T\otimes V\to B^\vee$ is surjective. If
+\[
+ U=(K+\m^2F)/\m^2F\subset V\otimes T,\qquad b=\dim U,
+\]
+then
+\begin{equation}\label{eq:basic}
+ b\le te-g,\qquad b^2\le\ell(J).
+\end{equation}
+Indeed $U$ is contained in the kernel of the preceding map, and $K\otimes_R K$ surjects onto $U^{\otimes 2}$.
+
+For any layer $X$, write $\mathrm{Fix}(X)$ for the symmetric matrices with entries in $X$ and $\Alt(X)$ for those with zero diagonal as well. Consider the row contractions, obtained by summing the $j$-th entry of each row under the $j$-th map. Use the notation
+\begin{align*}
+ s_0&=\dim\ker(\mathrm{Fix}(V)\xrightarrow{M} (B^\vee)^t),\\
+ w&=\dim\operatorname{coker}(\mathrm{Fix}(B)\xrightarrow{M^{\mathsf T}} (V^\vee)^t),\\
+ R_0&=\rank(\Alt(A)\xrightarrow{L}(A^\vee)^t),\\
+ qf+td+z&=\dim\ker(\mathrm{Fix}(A)\xrightarrow{L}(A^\vee)^t).
+\end{align*}
+Here $z\ge0$ because the rank in the last line is at most $ta$. Lemma~\ref{lem:rank} gives $R_0\ge ca$.
+
+We have
+\begin{equation}\label{eq:s}
+ s_0\ge pe-tg,\qquad s_0\ge (t+1)w/2 .
+\end{equation}
+For the second bound the dual of the cokernel is a space of tuples $x=(x_i)\in V^t$ with $M_ix_i=0$ and $M_ix_j=M_jx_i$. For a generic vector $h=(h_i)$ the map $x\mapsto x(h)=\sum h_i x_i$ has rank at least $w/t$, since the coordinate maps together are injective. In characteristic two the symmetric matrix $h h^{\mathsf T}x(h)$ belongs to the first kernel. After extension of the layer field, if needed, take $p$ generic vectors with the matrices $h h^{\mathsf T}$ independent. Such matrices span the symmetric space by using basis vectors and pairwise sums. We obtain dimension at least $pw/t$.
+
+Let $J^+$ be the flip-fixed part of $J$, and write $qf+P$ for the dimension of its projection in $\mathrm{Fix}(A)$. We claim
+\begin{equation}\label{eq:key}
+ P\ge\max\{s_0-w,\ td+z-w\},\qquad b\ge R_0+P.
+\end{equation}
+To prove the first statement let $N_i=\mathrm{Fix}(\m^i)$ and let $C$ be row contraction to $E^t$ under the cover. The kernel on $N_1$ is $J^+$, and $J^+\subset N_2$ by the tensor isomorphism. The image $CN_3$ is contained in $Z_2^t$ and contains $Z_1^t$. For the latter, fix any nonzero $\gamma\in\m^4$ and take matrices whose entries are multiples of $\gamma$. Symmetric scalar matrices applied to the nonzero vector $(\gamma\lambda_i)_i$ fill $l^t$. The codimension of $CN_3$ in $Z_2^t$ is therefore exactly $w$, by the definition of $M_i$. The image of $CN_1$ in $(Z_4/Z_3)^t$ has dimension $pe-s_0$ since the map factors through $(B^\vee)^t$ with precisely the contraction defined above. The next layer $(Z_3/Z_2)^t$ has dimension $tf$. It follows that
+\[
+ \ell(CN_1/CN_3)\le pe-s_0+tf+w.
+\]
+Subtract this from $\ell(N_1/N_3)=p(e+f)$ to get $P\ge s_0-w$. Applying the same computation to $N_2/N_3$, now using the precise fixed kernel for $L$, gives $P\ge td+z-w$.
+
+For the second statement of \eqref{eq:key}, projection of a fixed matrix in $J$ to layer $A$ factors through a fixed tensor in $U\otimes_l U$ by equivariance and injectivity. These tensors are spanned by $b$ diagonal tensors in a basis of $U$ and the image of $1+\tau$, where $\tau$ exchanges the two factors. In characteristic two the products from the latter have zero diagonal and are in the alternating kernel for $L$. Their dimension is at most $qf-R_0$. Thus $qf+P\le b+qf-R_0$.
+
+Equations \eqref{eq:s} and \eqref{eq:key} give
+\[
+ w\le\frac{2(b-R_0)}{t-1},\qquad
+ td+z\le\frac{t+1}{t-1}(b-R_0),\qquad
+ b\ge cf .
+\]
+For the last estimate use $R_0\ge ca$ and $t(t-1)/(t+1)\ge c$. Using $e\ge(b+g)/t$ in $pe-tg\le b-R_0+w$ yields
+\begin{equation}\label{eq:g}
+ g\ge \frac{(t+1)((t-3)b+2R_0)}{(t-1)^2}
+    \ge \frac{t+2}{2}\,a .
+\end{equation}
+
+The projection of $J$ into matrices over $A$ has dimension at most
+\[
+    (q f+td+z)+(q f-R_0).
+\]
+Indeed $1+\tau$ on that projection has kernel in the full fixed kernel for $L$ and image in the alternating one. The part in layer $\m^3$ has length at most $t^2(g+t)-2t+1$. To see this use $\ell(\m^3)\le g+t$ and restrict the row and column tests to matrices on $\gamma$ as above. For $v=(\gamma\lambda_i)_i\ne0$ the map $M\mapsto(Mv,M^{\mathsf T}v)$ has rank $2t-1$. Consequently
+\begin{align}
+ b^2&\le t(t-1)f+td+z-R_0+t^2g+t^3-2t+1 \notag\\
+ &\le\left(\frac{t(t-1)}c+\frac{t+1}{t-1}\right)b
+     -\frac{2t}{t-1}ca+t^2g+t^3-2t+1 .\label{eq:quadratic}
+\end{align}
+
+\section{Growth and the contradiction}
+
+We give the elementary degree-two case of the Hilbert function growth bound used here. In a standard graded algebra of degree-two dimension $a=\binom n2+r$, $0\le r<n$, the degree-three dimension is at most
+\[
+  H(a)=\binom{n+1}3+\binom{r+1}2.
+\]
+Indeed, pass to the monomials outside the initial ideal in a presentation by a polynomial ring. A surviving triple must have all its two-element submultisets surviving. Regard the surviving pairs as edges allowing loops. Discard isolated vertices and assume $a>0$. There is a vertex incident to at most $n-1$ edges, counting a loop once. On at least $n+1$ vertices this follows by summing the degrees since $2a<n(n+1)$, and on $n$ or fewer it follows from $a<\binom{n+1}2$. Deleting a vertex of positive incidence $D\le n-1$ removes at most $\binom{D+1}2$ allowed triples, by choosing the other two vertices with repetitions among its neighbors. The inequality $H(a)-H(a-D)\ge\binom{D+1}2$ follows directly. For $D\le r$ the difference after subtracting $\binom{D+1}2$ is $D(r-D)$, and for $D>r$ it is $(D-r)(n-1-D)$. Induction from $a=0$ proves the bound.
+
+Apply it to the quotient of $\gr_{\m}R$ by the homogeneous ideal whose degree-$i$ part annihilates degree $4-i$ under multiplication into degree four. This is an ideal by associativity, and the quotient is standard graded. Its dimensions in degrees two and three are exactly $a,g$ by the definitions of the two radicals. Moreover $a>0$ since $\m^4\ne0$. Thus $g\le H(a)$. For $a=1,\ldots,20$ the bounds are
+\[
+ 1,2,4,5,7,10,11,13,16,20,21,23,26,30,35,36,38,41,45,50 .
+\]
+By \eqref{eq:g} we need $a\ge20$.
+
+For $b\ge ca$ the left side of \eqref{eq:quadratic} minus its linear term is now increasing since $2ca\ge40c>t(t-1)/c+(t+1)/(t-1)$ for $t\ge3$. Substituting $b=ca$ gives
+\begin{equation}\label{eq:end}
+ c^2a^2\le [t(t-1)-c]a+t^2g+t^3-2t+1.
+\end{equation}
+At $a=20$ we would have $t=3$, $g=50$, and $625\le567$. If $a\ge21$, then $n\ge7$ and
+\[
+ g\le H(a)\le (n+2)a/3\le a^2/7.
+\]
+For the middle inequality multiply the difference by six, obtaining $n(n-1)+r(2n+1-3r)\ge0$ for $0\le r<n$. The last uses $a\ge\binom n2$. By \eqref{eq:g}, $n\ge(3t+2)/2$, so $a\ge t^2$.
+
+If $t=3$, inequality \eqref{eq:end} gives $31a^2/112\le 19a/4+22$, false for all $a\ge21$. If $t\ge4$, then $(c/t)^2-1/7>1/17$. Dividing \eqref{eq:end} by $t^2$ gives $a^2/17<a+t$, impossible for $a\ge\max(21,t^2)$. This proves the theorem.
+\paragraph{Research provenance and status.}
+Augenstern initiated and coordinated this independent project and manages its
+publication. GPT via OpenAI Codex led the mathematical exploration, constructed
+the counterexample, developed the proofs, formalized the main example in Lean
+and drafted the manuscripts. A separate Codex session audited the mathematics
+and formalization, revised the manuscripts and prepared the release.
+The organizer has yet to master and check every step independently.
+The AI audit does not constitute human peer review. No OpenAI endorsement
+or institutional authorship is implied. Contact the project through GitHub Issues.
+
+\smallskip\noindent
+The original text and \LaTeX{} source are offered under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+to the extent of the project's rights. Third-party material retains its own terms.
+
+\end{document}

@@ -1,0 +1,54 @@
+[
+  {
+    "sizes": [
+      1,
+      1,
+      1
+    ],
+    "b": 1,
+    "y": 2,
+    "dimension": 29,
+    "parameters": 78,
+    "coefficients_tested": 12615,
+    "nonzero_coefficients": 648,
+    "terms": 1296,
+    "commutator_columns": 11774,
+    "trace_tests": 25,
+    "bar_endpoint_tests": 29
+  },
+  {
+    "sizes": [
+      1,
+      2,
+      3
+    ],
+    "b": 2,
+    "y": 3,
+    "dimension": 58,
+    "parameters": 471,
+    "coefficients_tested": 99238,
+    "nonzero_coefficients": 5994,
+    "terms": 26005,
+    "commutator_columns": 95874,
+    "trace_tests": 162,
+    "bar_endpoint_tests": 116
+  },
+  {
+    "sizes": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "b": 2,
+    "y": 3,
+    "dimension": 62,
+    "parameters": 492,
+    "coefficients_tested": 121086,
+    "nonzero_coefficients": 7084,
+    "terms": 26083,
+    "commutator_columns": 117242,
+    "trace_tests": 162,
+    "bar_endpoint_tests": 124
+  }
+]

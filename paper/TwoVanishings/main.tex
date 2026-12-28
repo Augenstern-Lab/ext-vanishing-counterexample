@@ -1,0 +1,1249 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% https://creativecommons.org/licenses/by/4.0/
+% Original report text and TeX, to the extent the project can license them.
+% Third-party material retains its own terms. See THIRD_PARTY_NOTICES.md.
+% Augenstern | Experiment Organizer & Project Maintainer | GitHub Issues
+% Independent AI Mathematics Research Project | v0.1.0
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[bookmarksopen,colorlinks=true,linkcolor=blue!42!black,citecolor=green!35!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Soc}{Soc}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\kk}{\mathbb{Q}}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\ttt}{\mathcal T}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\bk}{\overline K}
+\newcommand{\br}{\overline R}
+\newcommand{\op}{\mathrm{op}}
+\setlength{\emergencystretch}{2em}
+\title{Two vanishing extensions of the canonical module\\of a non-Gorenstein Artin local algebra}
+\hypersetup{pdfauthor={},pdfcreator={LaTeX},
+ pdfsubject={AI-generated report. Experiment organized and maintained by Augenstern. Independent human expert review pending.},
+ pdfkeywords={Ext, commutative algebra, AI-generated research, CC BY 4.0, v0.1.0},
+ pdfcreationdate={},pdfmoddate={}}
+\hypersetup{pdftitle={Two vanishing extensions of the canonical module of a non-Gorenstein Artin local algebra}}
+\author{\small\textit{An AI-generated mathematical research report}\\[-1pt]
+\small Augenstern \enspace\textbar\enspace Experiment Organizer \& Project Maintainer\\[-1pt]
+\small Mathematical construction and formalization by GPT via OpenAI Codex.}
+\date{\small Independent human expert review pending.\quad v0.1.0\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit finite-dimensional commutative local $\kk$-algebra
+$R$ with residue field $k=\kk$. For $E=\Hom_k(R,k)$ with
+$(a\lambda)(x)=\lambda(ax)$ we prove
+\[
+ \Ext^1_R(E,R)=\Ext^2_R(E,R)=0,\qquad
+ \operatorname{injdim}_R R=\infty.
+\]
+The algebra has type three and Hilbert function $(1,583884,262080,1750329,3)$.
+A cubic correction to a multiplication built from polarized quartics
+gives surjectivity of a product map. A separate estimate on a balanced
+tensor square gives injectivity. This answers the two-degree question
+of B\"ohmler and Marczinzik. A uniform initial vanishing bound, if one
+exists, must be at least three.
+
+\end{abstract}
+
+\section{Introduction}
+
+For a finite-dimensional commutative local $k$-algebra $R$, write $E=DR=\Hom_k(R,k)$, with
+$(a\lambda)(r)=\lambda(ar)$. The vanishing of $\Ext^i_R(E,R)$ for all positive $i$ is the hypothesis in the Artinian case of the commutative first Tachikawa conjecture.
+Avramov, Buchweitz and \c{S}ega~\cite{ABS} studied the corresponding question for dualizing complexes.
+B\"ohmler and Marczinzik~\cite[Theorem 2.1]{BM} constructed a $48$-dimensional algebra of type two showing that vanishing in degree one alone does not suffice. They asked in \cite[Section 4]{BM} whether degrees one and two together suffice. We give the following answer.
+
+More precisely, the first uniform conjecture in \cite[Section 4]{BM}
+asks for an integer $n\ge1$ working for every finite-dimensional
+commutative local algebra over a field. The hypothesis is the vanishing of
+$\Ext^i_R(DR,R)$ for each $1\le i\le n$. The conclusion is that $R$ is
+Gorenstein, here meaning $\operatorname{injdim}_R R<\infty$.
+All rings in this class are nonzero and unital. Put $\ell=R/\m$.
+Type and Hilbert function mean $\dim_\ell(0:_R\m)$ and
+$H_R(i)=\dim_\ell(\m^i/\m^{i+1})$, with $\m^0=R$. In Theorem~\ref{thm:main}
+both fields are $\kk$.
+
+\begin{theorem}\label{thm:main}
+There is a finite-dimensional commutative local $\kk$-algebra $R$
+with maximal ideal $\m$ and $R/\m\simeq\kk$ as $\kk$-algebras such that
+\[
+ \dim_{\kk} R=2\,596\,297,\qquad H_R=(1,583884,262080,1750329,3),
+ \qquad \Soc R=\m^4,\quad \m^5=0.
+\]
+For $E=\Hom_{\kk}(R,\kk)$ with the action above one has
+\[
+ \Ext^1_R(E,R)=\Ext^2_R(E,R)=0,\qquad \operatorname{injdim}_R R=\infty.
+\]
+In particular $R$ is not Gorenstein.
+The explicit table is given in Proposition~\ref{prop:rational}.
+
+\end{theorem}
+
+In particular degrees one and two do not suffice. This also rules out
+degree one alone. A uniform bound, if it exists, must be at least three.
+We do not decide the existence of a bound or whether three suffices.
+Nor do we settle the commutative first Tachikawa conjecture, which requires
+vanishing in every positive degree. Proposition~\ref{prop:thirdnonzero}
+shows that this particular example has no further positive vanishings.
+
+\paragraph{Reading guide and proof status.}
+For the rational example read Lemma~\ref{lem:criterion}, Sections 3--8
+through the proof of Theorem~\ref{thm:main}, and Section 9 through
+Proposition~\ref{prop:rational}. The Tor vanishings are proved along the
+way. The accompanying Lean project verifies the assertions of
+Theorem~\ref{thm:main} for the specified table by a direct Ext argument.
+The short-ring bound, higher groups, variation of the correction, bar
+calculation, changes of field, smaller examples and general type results
+are further mathematical arguments. They carry no claim of full formal
+verification.
+Type three is the smallest possible type for such an example, by the type-two obstruction of Huneke, \c{S}ega and Vraciu~\cite[Section 6]{HSV}. We recall its short tensor argument below. Proposition~\ref{prop:short} proves that Loewy length five is likewise minimal.
+
+\paragraph{Further results.} The method also allows independent control of the two extension lengths. The Loewy length is the least $h$ with $\m^h=0$.
+
+\begin{theorem}\label{thm:range}
+Let $k$ be an infinite field of characteristic different from two. The following hold for finite-dimensional commutative local $k$-algebras with residue field $k$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Among non-Gorenstein algebras with both vanishings, the possible pairs of type and Loewy length are exactly
+\[
+                  (r,h),\qquad r\ge3,\quad h\ge5.
+\]
+\item Given any two nonnegative integers $a_1,a_2$, there is an algebra of type three and Loewy length five for which
+\[
+              \Ext^i_R(E,R)\simeq k^{a_i}\quad(i=1,2)
+\]
+as $R$-modules. The same conclusion holds in any fixed type $r\ge3$ whenever $r-2$ divides $a_1-a_2$ or $a_1+a_2\ge r(r-1)(r-2)/2-1$.
+\end{enumerate}
+Over a finite field of odd characteristic these statements hold if a finite residue extension is allowed, replacing $k$ on the right of the module isomorphisms by the residue field.
+
+In the latter case, write $\ell$ for the residue field.
+The numbers $a_i$ are module lengths and dimensions over $\ell$ of the
+semisimple Ext modules. Their dimensions over $k$ equal $[\ell:k]a_i$.
+The condition for a fixed type above three is sufficient only.
+\end{theorem}
+
+We prove Theorem~\ref{thm:range} in Section~\ref{sec:range} by allowing rectangular correction matrices. The explicit rational examples are independent of this generalization.
+
+The quartic blocks used below are polarizations of full Perazzo forms. For these forms and their relation to Nagata idealizations see \cite{CGIM,MP}. Related constructions of local level algebras of socle degree four using inverse systems appear in \cite{MR}. Here we use a family of such blocks inside a type-three algebra, with a cubic term chosen to control the two self-Tor groups. The main example uses equal block sizes. Appendix~\ref{app:small} gives variants of lengths $966777$ and $224797$.
+
+Our construction separates the two tasks imposed by the two vanishing conditions. In a minimal cover of $E$, let $K$ be the kernel. A product of two columns of $K$ gives a matrix whose rows and columns are in $K$. The first vanishing asks that these products span the whole intersection. The second asks that all relations between products follow from tensor balancing. We first construct a graded multiplication for which the shortfall in the first task can be measured. A term of higher filtration degree supplies the missing matrices. Bounding the tensor square for the graded multiplication then suffices for the second task. The ranks for the main example will be proved symbolically. At the end of Section~\ref{sec:tensor} a calculation on normalized bar chains exhibits the differential between the two relevant graded homology spaces in homological degrees two and one.
+
+Unless otherwise indicated, vector spaces, tensor products and duals $(-)^\vee$ are over $k$. We use the $+,-$ eigenspaces of the ordinary transposition on a tensor square. The construction is in characteristic zero. All uses of a generic linear map mean a matrix of independent indeterminates in specified bases, over a rational function field. The ranks proved by different specializations hold simultaneously, since the nonvanishing of finitely many nonzero polynomials is a nonempty open condition.
+
+\section{A tensor criterion}
+
+This section works for an arbitrary field. For any finite $R$-module $M$ take a free cover $F\twoheadrightarrow M$ with kernel $K$. In $F\otimes_R F$ put
+\[
+ J=(K\otimes_R F)\cap(F\otimes_R K).
+\]
+In bases, membership in $J$ means that all columns and all rows, read as columns, lie in $K$.
+
+\begin{lemma}\label{lem:criterion}
+There is a natural exact sequence
+\[
+ 0\longrightarrow \Tor^R_2(M,M)\longrightarrow K\otimes_R K
+ \xrightarrow{\pi} J\longrightarrow\Tor^R_1(M,M)\longrightarrow0 .
+\]
+For $M=E$ the groups $\Ext_R^i(E,R)$ are the $k$-duals of $\Tor_i^R(E,E)$.
+\end{lemma}
+\begin{proof}
+The kernel of $K\otimes_R K\to K\otimes_R F$ is $\Tor_1^R(K,M)=\Tor_2^R(M,M)$. The map $K\otimes_R F\to K\otimes_R M$ takes $J$ onto the kernel of $K\otimes_R M\to F\otimes_R M$, with kernel $\im\pi$. The duality statement follows from $D E=R$ by tensor--Hom adjunction on a free resolution, since $D$ is exact.
+\end{proof}
+
+For comparison, if $E$ has two minimal generators, any determinant of two columns of $K\subset R^2$ annihilates $E$, by the adjugate identity. Since $E$ is faithful, such determinants are zero. Thus $x\otimes y-y\otimes x$ maps to zero for $x,y\in K$. For a minimal generating set, the tensors from distinct unordered pairs remain linearly independent modulo $\m(K\otimes_R K)$ over the residue field. There are at least two generators since $K$ has the same length as $R$ but is killed by $\Soc R$. This recovers the obstruction in \cite{HSV} and gives
+$\mu_R(\Tor_2^R(E,E))\ge \binom{\mu_R(K)}2$ for type two. The use of type three below allows nonzero alternating products.
+
+\subsection*{The minimum Loewy length}
+
+The next result shows that the example also has the smallest possible Loewy length. We include the proof for filtered algebras, without an assumption on the residue extension.
+
+\begin{proposition}\label{prop:short}
+Let $R$ be a finite-dimensional commutative local algebra over any field $k$, with $\m^4=0$. If $\Tor_1^R(E,E)=\Tor_2^R(E,E)=0$, then $R$ is Gorenstein.
+\end{proposition}
+\begin{proof}
+Write $l=R/\m$, $S=\Soc R$, $r=\dim_l S$, and denote module length by $\ell$. Duality over $k$ preserves length because $Dl$ has dimension one over $l$. In particular $\mu_R(E)=r$. Suppose $r>1$, take a minimal cover $F=R^r\to E$, and use $K,J,\pi$ as above. The isomorphism $\pi$ gives
+$J\subseteq\m^2\operatorname{Mat}_r(R)$ because $K\subseteq\m F$.
+
+Any $\lambda\in E\setminus\m E$ can be included in a minimal generating set. Applying the last inclusion to a matrix with a single diagonal entry yields
+$\operatorname{ann}_R\lambda\subseteq\m^2$. Taking orthogonal complements for $R\times E\to k$ gives $0:_E\m^2\subseteq R\lambda$.
+Let $C=0:_R\m^2$. Given $a\in C$ and generators $\lambda,\nu$ independent modulo $\m E$, choose $x,y$ with $x\lambda=a\nu$, $y\nu=a\lambda$. This is possible by the last containment. The symmetric block with diagonal $x,y$ and off-diagonal $-a$ belongs to $J$ in these coordinates. Thus $x,y,a\in\m^2$. Varying $\nu$ in a minimal generating set gives $CE\subseteq\m^2\lambda$. Since $\m^4=0$ we now have
+\[
+ C=\m^2,\qquad \m^2\lambda=\m^2 E=0:_E\m^2
+\]
+for every such $\lambda$. The last equality follows by duality from $C=\m^2$.
+
+Put $e=\dim_l\m/\m^2>0$. The displayed submodule has length $1+e$. If $\m^3\subsetneq S$, choose a $k$-functional vanishing on $\m^3$ and nonzero on $S$. It is a minimal generator of $E$ but $\m^2\lambda$ would be contained in the simple socle of $E$. Thus $S=\m^3$. For every $x\in\m\setminus\m^2$ one has $x\m^2=S$. Otherwise choose a minimal generator $\lambda$ vanishing on the ideal $x\m^2$. Then $x\m^2 E=x\m^2\lambda=0$, contradicting $x\notin C$ by faithfulness.
+
+Write $f=\dim_l\m^2/\m^3$ and $U=(K+\m^2F)/\m^2F$. Its dimension is $b=re-f$ since $\ell(\m E/\m^2 E)=f$. Put $p_i=\binom{i+1}2$ and $a_i=\binom i2$. For $i=2,3$ the row map on symmetric matrices with entries in $\m^i$, obtained by applying the cover to each row, is onto $(\m^i E)^r$ by diagonal entries alone. For $i=3$ use $\m^3\lambda=\Soc E$ for each minimal generator. In degree one the induced map modulo degree two is injective since any kernel vector could be corrected by a degree-two diagonal matrix to an element of $J$. Hence
+\[
+ p_r e\le r f.
+\]
+The symmetric part of $J$ modulo matrices in $\m^3$ has dimension $p_r f-re$, by the two surjections. Every such matrix has flip-fixed preimage under $\pi$, and modulo $\m^3$ the product depends only on the image in $U\otimes_l U$. Its fixed subspace has dimension $p_b$, even in characteristic two. Thus $p_b\ge p_r f-re$.
+
+Let $G$ be the alternating matrices in $J$, requiring zero diagonal also in characteristic two. Lift a basis of $U$ to $K$. Alternating products of distinct lifts have independent images in $U\otimes_l U$ via $\pi^{-1}$ and reduction. This gives $a_b\le\ell(G/xG)$ for any $x\in\m\setminus\m^2$, as $xG$ maps to zero. The latter length equals the length of the kernel of multiplication by $x$ on $G$. It is at most $a_r f$, by embedding $G$ into all alternating matrices over $\m^2$ and using $x\m^2=S$. Subtraction gives $b\ge rf-re$, whence
+\[
+ \frac{r+1}{2}e\le f\le\frac{2r}{r+1}e.
+\]
+This forces $r=1$, a contradiction.
+\end{proof}
+
+\section{Interpolation in three dimensions}\label{sec:interpolation}
+
+Let $W=k^3$ with basis $e_1,e_2,e_3$ and dual basis $\epsilon_1,\epsilon_2,\epsilon_3$.
+For $0\le a\le3$ define
+\[
+ \dd_a=\Hom(W^{\otimes a},W),\qquad
+ \ttt_a=\left\{\ \sum_{i=1}^a x_i
+      g_i(x_1,\ldots,\widehat{x_i},\ldots,x_a)\ \right\}\subseteq\dd_a,
+ \qquad \EE_a=\dd_a/\ttt_a,
+\]
+where the $g_i$ are scalar multilinear forms. In particular $\dd_0=W$ and $\ttt_0=0$.
+For $\alpha\in W^\vee\setminus0$ and $L_\alpha=\ker\alpha$ we have the evaluation
+\[
+ \operatorname{ev}_{a,\alpha}:\EE_a\longrightarrow (L_\alpha^\vee)^{\otimes a},
+ \qquad [F]\longmapsto \alpha F|_{L_\alpha^{\otimes a}} .
+\]
+Let $\alpha_j=(1,j,j^5)$ for $1\le j\le 63$, $L_j=L_{\alpha_j}$, and write $\operatorname{ev}_{a,j}$ for the corresponding evaluation.
+
+\begin{lemma}\label{lem:trace}
+The sum defining $\ttt_a$ is direct. For each $a\le3$ the simultaneous evaluation on any $21$ of the specified points is injective on $\EE_a$. In particular
+\[
+  \dim\EE_0=3,\quad \dim\EE_1=8,\quad
+  \dim\EE_2=21,\quad \dim\EE_3=54.
+\]
+The two eigenspaces $\EE_2^+,\EE_2^-$ for exchange of inputs have dimensions $15,6$.
+\end{lemma}
+\begin{proof}
+Test at $\alpha=(1,x,y)$ on the two vectors $(-x,1,0),( -y,0,1)$ in each slot. The expressions have total degree at most $a+1\le4$. Substitution $(x,y)=(t,t^5)$ sends the monomials of total degree at most four to distinct powers of $t$ of degree at most $20$. Vanishing at $21$ points thus implies vanishing for all $(x,y)$. This yields vanishing at every projective point, by using the other affine charts on their dense overlaps with the first.
+
+Consequently $F(x_1,\ldots,x_a)$ belongs to the span of its inputs for every choice of inputs. For $a=0$ this gives $F=0$. Otherwise complete the list to three vector variables. On independent triples express $F$ in their basis by Cramer's rule. Each numerator vanishes on dependent triples, so is divisible by the generic determinant. Indeed the determinant is absolutely irreducible, since the variety of singular matrices is the image of multiplication of $3$ by $2$ and $2$ by $3$ matrices and the determinant is of degree one in each entry. One may check divisibility after extending to an algebraic closure. The multidegrees show that the coefficient of each original input is independent of that input and of the additional variables, and linear in the other original inputs. Coefficients of additional vectors are zero. This is the required expression in $\ttt_a$, unique on independent triples. The dimensions follow, since the two input summands for $\ttt_2$ are interchanged by transposition.
+\end{proof}
+
+\begin{lemma}\label{lem:five}
+For the specified points the simultaneous evaluations from $\EE_0$ at any three points and from $\EE_1$ at any four points are injective. The evaluation from $\EE_2$ at any set of at most five points is surjective.
+\end{lemma}
+\begin{proof}
+No three points are collinear by strict convexity of $t^5$ on positive real numbers, and the determinants in question are rational. This proves the first assertion. The second follows since an endomorphism with four eigenlines in projective general position must be scalar, applied to the dual endomorphism.
+
+For the last assertion, fix a target $j$ among five points and label the other four $p_1,p_2,q_1,q_2$. For $r,t\in\{1,2\}$ choose $w$ such that
+\[
+ \alpha_j(w)=1,\qquad \alpha_{p_{3-r}}(w)=\alpha_{q_{3-t}}(w)=0.
+\]
+This is possible by independence of any three labels. The map
+$F(x,x')=\alpha_{p_r}(x)\alpha_{q_t}(x')w$
+evaluates to zero at the four other points. At $j$ its four possible values form a basis of $(L_j^\vee)^{\otimes 2}$, since each pair of covectors restricts to a basis of $L_j^\vee$. Projection gives the assertion for fewer points.
+\end{proof}
+
+\section{The blocks and the linear spaces}\label{sec:blocks}
+
+We fix the following integers throughout.
+\[
+\begin{array}{c|r@{\qquad}c|r}
+ N&63 &s&64\\
+ b&1323 &d=s+\binom{s+2}3&45824\\
+ e=b(b+1)/3&583884 & y=e-3b&579915\\
+ H=b^2&1750329 & f=Ns(s+1)&262080\\
+ D=Nd&2886912 & N\binom s3&2624832
+\end{array}
+\]
+Here $D$ as an integer always occurs without a module argument. The key balance is
+\begin{equation}\label{eq:balance}
+ D-f=N\binom{s}{3}=\frac{b(3b-1)}2 .
+\end{equation}
+In fact $N=3n$, $s=3n+1$, $b=3n^2$ give this identity, and we have taken $n=21$.
+
+For each $j$ set
+\[
+ X_j=k^s,\quad Z_j=\Sym^3(X_j^\vee),\quad T_j=X_j\oplus Z_j,\qquad
+ P_j=\Sym^2 X_j\oplus (\Sym^2 X_j)^\vee .
+\]
+We regard $Z_j$ as the space of symmetric trilinear forms. Use on $P_j$ the pairing
+$\pair{(a,\beta)}{(a',\beta')}=\beta(a')+\beta'(a)$ and the bilinear map
+\begin{equation}\label{eq:mu}
+ \mu_j((x,z),(x',z'))=(xx',\,z(x',-,-)+z'(x,-,-)).
+\end{equation}
+This map spans $P_j$ and has zero radical. Indeed multiplication of a fixed nonzero vector with $X_j$ spans a nonzero subspace of $\Sym^2X_j$, and contraction of cubics by a fixed nonzero vector gives all symmetric bilinear forms. Also $\pair{\mu_j(a,b')}{\mu_j(c,d')}$ is symmetric in its four arguments. This is the polarized quartic block associated with $z(x,x,x)$.
+
+Put $T=\bigoplus_j T_j$ and $P=\bigoplus_j P_j$, of dimensions $D$ and $f$ respectively. Denote the componentwise map by $\mu$. Let $U=k^b$, $Y=k^y$, and choose generic maps
+\[
+ u_j:U\longrightarrow T_j\otimes L_j,\qquad
+ \eta_j:Y\longrightarrow T_j
+\]
+independently for every $j$. Use the basis $(-j,1,0),(-j^5,0,1)$ for $L_j$. Write
+\[
+ u(v)=(u_j(v))_j=\sum_{i=1}^3 u_i^\circ(v)\otimes e_i\in T\otimes W.
+\]
+We use the superscript $\circ$ to distinguish the three coordinate maps from the $N$ block maps. Set
+\[
+ Q_0=U\otimes W^\vee,\qquad Q=Q_0\oplus Y,\qquad
+ q_i(v)=v\otimes\epsilon_i\in Q_0 .
+\]
+Map $q_i(v)$ to $u_i^\circ(v)$ and map $Y$ by $(\eta_j)_j$. This embeds $Q$ in $T$.
+Indeed the $2b$ vectors of each $u_j$ in $T_j$ are independent since $d>2b$. Thus a relation on the $q_i(v)$ forces a covector for each basis vector of $U$ to vanish on every $L_j$, hence to be zero. The assertion for $Y$ follows by genericity. Moreover $Q$ projects onto each $T_j$, since $y>d$. We now use $u(v)=\sum_i q_i(v)\otimes e_i$ in $Q\otimes W$.
+
+Define
+\[
+ a:W\otimes Q\longrightarrow T,\quad a(w,q)_j=\alpha_j(w)q_j,
+ \qquad B^\vee=\im a,\qquad B=(B^\vee)^\vee .
+\]
+For $i=1,2$ let $\rho_i$ be the restriction
+\[
+ B^\vee\otimes (W^\vee)^{\otimes i}
+ \longrightarrow\bigoplus_j T_j\otimes (L_j^\vee)^{\otimes i}
+\]
+obtained by projecting to $T_j$ and restricting all arguments to $L_j$. Write $\cC=\im\rho_1$. Denote by $A_j\subset T_j$ the span of the $2b$ vectors of $u_j$.
+
+\begin{lemma}\label{lem:maps}
+The following properties hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The kernel of $a$, up to exchange of factors, is $u(U)$, and $\dim B=H$.
+\item The dimension of $\cC$ is $3H-e$. It contains no nonzero element supported on at most nine blocks. Its intersection with $\bigoplus_j A_j\otimes L_j^\vee$ consists precisely of the images coming from $a(W,Q_0)\otimes W^\vee$.
+\item The map $\rho_2$ is surjective. Let $\cL$ denote the image of $Q\otimes\ttt_2$ in $B^\vee\otimes(W^\vee)^{\otimes2}$ under $a$ on the $Q,W$ factors. Then $\cL\subseteq\ker\rho_2$. Lifting along $a$ and projecting induces an injection
+\begin{equation}\label{eq:inj}
+ (\ker\rho_2)/\cL\lhook\joinrel\longrightarrow Y\otimes\EE_2
+\end{equation}
+commuting with exchange of the two inputs.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $i=0,1,2$ consider the composite evaluation
+\[
+ \Phi_i: Q\otimes\EE_i\longrightarrow
+ \bigoplus_j T_j\otimes (L_j^\vee)^{\otimes i},
+ \qquad q\otimes[F]\longmapsto
+       (q_j\otimes\operatorname{ev}_{i,j}[F])_j .
+\]
+Before quotienting by $\ttt_i$ this is application of $a$ followed by restriction, with $\Phi_0$ simply $a$ after exchange of factors.
+
+On $Q_0\otimes\EE_i$, for each basis vector of $U$ there is one extra $W^\vee$ input. The $2b$ independent vectors at each point identify the test there with restriction of this extra input to $L_j$ as well. More explicitly, if $u_j(v)=\sum_{h=1}^2 u_{jh}(v)\otimes l_{jh}$ in the given basis, contracting by a covector $\lambda$ in the extra slot gives coefficients $\lambda(l_{jh})$ of $u_{jh}(v)$. By Lemma~\ref{lem:trace} for $i+1$ inputs, the kernel consists only of the extra summand of $\ttt_{i+1}$, since the other $i$ summands have been divided out. This is the image of
+$u(U)\otimes(W^\vee)^{\otimes i}$
+after projection to $Q_0\otimes\EE_i$. The resulting rank is
+$b(3\dim\EE_i-3^i)$. This remains true after any nine blocks are deleted.
+
+On $Y\otimes\EE_i$ for $i=0,1$ we may first project $T_j$ modulo $A_j$ and delete any nine blocks. The remaining map is injective. To see this, specialize the coordinate rows of $Y\to T_j/A_j$ in the remaining blocks, consecutively, to the coordinate functionals numbered $1,\ldots,y$, cycling until all rows have been assigned. No label repeats within one block, and each occurs at least four times because
+\[
+ d-2b<y,\qquad (N-9)(d-2b)=2331612>4y=2319660 .
+\]
+Now use Lemma~\ref{lem:five} on each label separately. This proves generic injectivity and separation from the $Q_0$ images, including the assertions about support and intersection. The dimensions for (i) and (ii) follow from
+$8b+3y=H$ and $21b+8y=3H-e$.
+
+For $i=2$ specialize the full $d$ coordinate rows in each block in the same cyclic fashion. Here $d<y$ and $D=2886912\le5y=2899575$, so each label occurs at most five times. Lemma~\ref{lem:five} gives surjectivity from $Y\otimes\EE_2$, hence also for $\rho_2$. These specializations are separate rank witnesses.
+
+To check \eqref{eq:inj}, a lift differs from any other by an element of $u(U)\otimes(W^\vee)^{\otimes 2}$, supported in $Q_0$. Projection kills it as well as $Q\otimes\ttt_2$. If the projection vanishes, subtract a trace term to make the lift supported in $Q_0$. Its class belongs to the kernel of $\Phi_2$ there, already identified with the extra trace summand. Its image along $a$ is therefore zero modulo $\cL$. All the operations commute with transposition.
+\end{proof}
+
+\section{The quadratic product}\label{sec:quad}
+
+The following rank is needed before the correction is introduced. For a bilinear map on the $T_j$ factors we keep all $L_j$ factors in the given order.
+
+\begin{lemma}\label{lem:quadrank}
+The map
+\[
+ m_2:U^{\otimes2}\longrightarrow \bigoplus_j P_j\otimes L_j^{\otimes2},
+ \qquad v\otimes v'\longmapsto
+ \big(\mu_j(u_j(v),u_j(v'))\big)_j
+\]
+is surjective.
+\end{lemma}
+\begin{proof}
+Let $M=\bigoplus_j T_j\otimes L_j$. The product on $M^{\otimes2}$ spans the target by \eqref{eq:mu}. If the assertion fails there is a nonzero functional $\xi$ on the target vanishing on $\im m_2$. Since the product commutes with exchange of the two factors, we may take $\xi$ symmetric or alternating. It defines a nonzero bilinear form on $M$ of the same symmetry, of some rank $r$, for which the $b$ generic columns of $u$ are totally isotropic.
+
+Let $k_0$ be the field generated over $\kk$ by the entries of $\xi$. We claim
+\begin{equation}\label{eq:smallrank}
+ \operatorname{trdeg}_{\kk} k_0\le \min(3f,\,2sr).
+\end{equation}
+The first bound is the dimension of the larger of the two spaces of functionals. For the second, the ranks $r_j$ on the separate blocks add to $r$. If a block uses the second component of $P_j$, some mixed submatrix $X_j\to Z_j^\vee$ is multiplication by a nonzero quadratic in the symmetric algebra of $X_j$, of rank $s$. The submatrix on the $Z_j$ copies paired among themselves is zero. Thus $r_j\ge 2s$, and the entire parameter count for this block is at most $3s(s+1)\le 2s r_j$. Otherwise we have a symmetric or alternating matrix on $2s$ coordinates of rank $r_j$. Its $r_j$ independent columns determine it, since the corresponding coordinate vectors form a basis modulo the radical and the principal submatrix on them is invertible. There are at most $2s r_j$ entries in those columns. The form recovers the functional by surjectivity on the full block. This proves \eqref{eq:smallrank}.
+
+Over $k_0$ pass to the nondegenerate quotient of dimension $r$. If the projected columns span dimension $a$, then $a\le\min(b,r/2)$. Choose $a$ independent projected columns in succession. Orthogonality to the preceding ones imposes $0,1,\ldots,a-1$ independent linear conditions. The other $b-a$ projected columns use at most $a$ parameters each. Even allowing all radical coordinates, the loss of transcendence degree of the full column array over $k_0$, relative to $b\dim M$, is at least
+\[
+ (b-a)(r-a)+a(a-1)/2 .
+\]
+This expression is decreasing up to $\min(b,r/2)$. It is at least $\binom b2$ for $r\ge2b$, and at least $(b-1)r/4$ for $r<2b$. Since
+\[
+ \binom b2=874503>786240=3f,\qquad b-1>8s,
+\]
+the loss exceeds the bound in \eqref{eq:smallrank}. This contradicts the algebraic independence of all $b\dim M$ column entries over $\kk$.
+\end{proof}
+
+\section{Multiplication and the canonical module}\label{sec:ring}
+
+Choose a generic $W^\vee$-valued symmetric trilinear form $t$ on $Q$ subject to the following linear conditions. Write $t_w$ for its value paired with $w$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Only the component with two inputs from $Q_0$ and one from $Y$ is allowed to be nonzero.
+\item For every $v\in U$ and $x,x'\in Q$,
+\begin{equation}\label{eq:tracefree}
+ \sum_{i=1}^3 t_{e_i}(q_i(v),x,x')=0.
+\end{equation}
+\end{enumerate}
+Concretely the field $k$ is $\kk$ with the entries of $u_j,\eta_j$ and the coefficients of $t$ in a rational basis of this linear space adjoined as independent variables. An explicit prescription with redundant coordinates for the last parameters is given in Section~\ref{sec:explicit}. There are no unspecified choices of ranks in this definition.
+
+By Lemma~\ref{lem:maps}(i) there is a well-defined symmetric bilinear map $\delta:Q\times Q\to B$ given by
+\begin{equation}\label{eq:delta}
+ \delta(q,q')(a(w,x))=t_w(q,q',x).
+\end{equation}
+As a vector space our algebra is
+\begin{equation}\label{eq:algebra}
+ R=k\oplus Q\oplus P\oplus B\oplus W^\vee.
+\end{equation}
+Give the summands layer numbers $0,1,2,3,4$ in this order. The first summand contains the identity. Extend the following rules by commutativity and bilinearity, setting all other products between positive layers equal to zero.
+\begin{align}
+ q q' &= \mu(q,q')+\delta(q,q'), \label{eq:prod1}\\
+ (qp)(c)&=\sum_j\pair{p_j}{\mu_j(q_j,c_j)}
+                          &&(c\in B^\vee\subset T),\label{eq:prod2}\\
+ pp' &=\sum_j\alpha_j\pair{p_j}{p'_j},\label{eq:prod3}\\
+ (q\beta)(w)&=\beta(a(w,q)) &&(\beta\in B,\ w\in W).\label{eq:prod4}
+\end{align}
+
+\begin{proposition}\label{prop:ring}
+These rules define a commutative associative local algebra with maximal ideal the sum of its positive layers. The powers $\m^i$ are the sums of layers numbered at least $i$. Its socle is $W^\vee$, so the algebra is not Gorenstein.
+\end{proposition}
+\begin{proof}
+For three factors in $Q$, the $B$ component of their product is independent of bracketing by the fourfold symmetry after \eqref{eq:mu}, and the $W^\vee$ component by symmetry of $t$. For the other possible nonzero triple, $(qq')p=q(q'p)$ follows from \eqref{eq:prod2}--\eqref{eq:prod4} by evaluating at $w$, since $a(w,q)_j=\alpha_j(w)q_j$. All other positive triples are zero.
+
+The positive layers form a nilpotent ideal with quotient $k$. The leading products $Q Q$ span $P$ by Lemma~\ref{lem:quadrank}, on taking the coefficient entries of matrices in the target. The products $Q P$ span $B$, since $Q\to T_j$ is onto, the pairing on $P_j$ is perfect and $\mu_j$ has zero radical. The products $P P$ span $W^\vee$ since the $\alpha_j$ span it. This proves the assertion on powers by successive lifting through the finite filtration.
+
+If $q+p+\beta+\lambda$ is in the socle, multiplication by $B$ forces $q=0$ since $a(e_1,q)=q$. Multiplication by $P$ then forces $p=0$ and multiplication by $Q$ forces $\beta=0$. Conversely $W^\vee$ is annihilated by $\m$. The socle criterion for an Artin local ring gives the conclusion.
+\end{proof}
+
+Let $\lambda_w\in E$ be evaluation at $w$ on $W^\vee$ and zero on the other summands. Since $D(E/\m E)=\Soc R$, the map
+\[
+ F=R\otimes W\twoheadrightarrow E,\qquad r\otimes w\longmapsto r\lambda_w
+\]
+is a minimal cover. Here and below the $R$-action on $E$ is explicitly the transpose of multiplication in \eqref{eq:prod1}--\eqref{eq:prod4}. Checking the $W^\vee$ component of a binary product shows that $K=\ker(F\to E)$ is the vector-space direct sum of
+\begin{equation}\label{eq:K}
+\begin{aligned}
+ K_1&=u(U), &K_2&=\bigoplus_j P_j\otimes L_j,\\
+ K_3&=\ker(B\otimes W\longrightarrow Q^\vee),&
+ K_4&=\ker(W^\vee\otimes W\longrightarrow k).
+\end{aligned}
+\end{equation}
+Here $B\otimes W\to Q^\vee$ pairs $\beta\otimes w$ with $q$ by $\beta(a(w,q))$, and the last map is contraction. In particular the correction $\delta$ does not change these four linear subspaces. The first of the two contraction maps is surjective by $a(e_1,q)=q$.
+
+Let $\br=\gr_{\m}R$. It has the same multiplication rules with $\delta$ set equal to zero. Filter $K$ by its layer tails and write $\bk=\bigoplus K_i$ for the corresponding graded $\br$-module.
+\begin{lemma}\label{lem:gen}
+The module $\bk$ is generated by $K_1$. There is a natural identification $K_3^\vee=\cC$ under which the map $K_3^\vee\to\bigoplus T_j\otimes L_j^\vee$ is induced by $\rho_1$.
+\end{lemma}
+\begin{proof}
+The equality $Q K_1=K_2$ in the graded module follows by taking one matrix index in the surjectivity of $m_2$. Next $Q K_2$ is the image of $\bigoplus T_j^\vee\otimes L_j$ in $B\otimes W$, by the same zero-radical argument as for $Q P$. This is the image of $\rho_1^\vee$ and lies in $K_3$. Its dimension is $3H-e=\dim K_3$ by Lemma~\ref{lem:maps}(ii). This also gives the identification of the dual. Finally $P K_2$ spans the spaces $\alpha_j\otimes L_j$. Their sum equals $K_4$ by Lemma~\ref{lem:trace} for one input.
+\end{proof}
+
+\section{The intersection and the cubic correction}\label{sec:intersection}
+
+Use $J$ from Lemma~\ref{lem:criterion} with $M=E$. By \eqref{eq:K} the row and column conditions split by layers. Write $J_i$ for the part in layer $i$. Thus $J_0=0$. Also $J_1=0$ because the $(i,j)$ entry for $i\ne j$ would have to lie in both $q_i(U)$ and $q_j(U)$, whose intersection is zero. A column in $K_1$ with any zero entry is itself zero. Also
+\[
+ J_2=\bigoplus_j P_j\otimes L_j^{\otimes2},\qquad
+ J_4=\sum_j \alpha_j\otimes L_j^{\otimes2},\qquad
+ \dim J_4=21.
+\]
+For the last assertion, the annihilator of $J_4$ in $\dd_2$ is the sum of the two trace spaces from the two contraction tests, namely $\ttt_2$. Lemma~\ref{lem:trace} identifies the same annihilator for the displayed sum.
+
+Define
+\[
+ \cV=\im\left(\bigoplus_j T_j^\vee\otimes L_j^{\otimes2}
+                         \longrightarrow B\otimes W^{\otimes2}\right)
+       \subseteq J_3 .
+\]
+The map is $\rho_2^\vee$, which is injective by Lemma~\ref{lem:maps}(iii). Its image is $Q J_2$ by the block product rule. Similarly $P J_2=J_4$. For either sign, the two row and column conditions on the corresponding eigenspace of $B\otimes W^{\otimes 2}$ reduce to one contraction to $Q^\vee\otimes W$. This contraction is onto. Indeed an element $(x_i)\in Q^3$ in its dual kernel satisfies
+\[
+ a(e_i,x_j)\pm a(e_j,x_i)=0\qquad(i\ne j).
+\]
+Each equation gives a vector in $\ker a$ with one missing coordinate. By Lemma~\ref{lem:maps}(i) and injectivity of each $q_i$ this vector is zero. Hence all $x_i$ vanish.
+
+The resulting dimensions are
+\begin{equation}\label{eq:dims}
+\begin{array}{c|rr}
+        & + & -\\ \hline
+ J_2 & 3f & f\\
+ J_3 & 6H-3e & 3H-3e\\
+ \cV & 3D & D\\
+ J_3/\cV & 89586 & 612423\\
+ \ker m_2 & \binom{b+1}2-3f & \binom b2-f .
+\end{array}
+\end{equation}
+The last two rows agree by \eqref{eq:balance}. In particular
+\begin{equation}\label{eq:Jlength}
+ \dim J=b^2+4D+21=13\,297\,998.
+\end{equation}
+
+The degree-three component of the matrix product of two columns from $u(U)$ is
+\[
+ m_3(v\otimes v')=
+ \sum_{i,j=1}^3\delta(q_i(v),q_j(v'))\otimes e_i\otimes e_j\in J_3.
+\]
+The membership follows either from \eqref{eq:tracefree} or from the splitting by layers. The following is the reason for using a filtered multiplication.
+
+\begin{lemma}\label{lem:correction}
+The map $\ker m_2\to J_3/\cV$ induced by $m_3$ is an isomorphism.
+\end{lemma}
+\begin{proof}
+Dualizing the description of $J_3$ by the two contractions gives
+\[
+ (J_3/\cV)^\vee=(\ker\rho_2)/\cL.
+\]
+Here the two dual contraction images are precisely the images of $Q\otimes\ttt_2$, as is seen from $a(w,x)$ in either input slot. Thus \eqref{eq:inj} embeds this dual space in $Y\otimes\EE_2$.
+
+Consider the bilinear pairing of $U^{\otimes2}$ with $Y\otimes\EE_2$ given, for $F\in\dd_2$, by
+\begin{equation}\label{eq:pairing}
+ (v\otimes v',\,y'\otimes[F])\longmapsto
+     \sum_{i,j=1}^3 t_{F(e_i,e_j)}(q_i(v),q_j(v'),y').
+\end{equation}
+It descends to the quotient by the two trace summands by \eqref{eq:tracefree}. It is invariant under simultaneous exchange of $v,v'$ and exchange of the inputs of $F$. Conversely every pairing with this invariance arises. Evaluate it on the elementary maps taking one ordered basis pair to $e_\ell$ and all others to zero. The resulting coefficients prescribe $t$ on $Q_0,Q_0,Y$. The simultaneous exchange is exactly the symmetry needed on the first two slots, and vanishing on the two trace summands gives \eqref{eq:tracefree}. Extend symmetrically and set all other components to zero. This proves the assertion, including independence of the pairings on the two signs.
+
+Under \eqref{eq:inj}, pairing $m_3$ with $(J_3/\cV)^\vee$ is restriction of \eqref{eq:pairing}. Indeed a lift along $a$ is a sum of tensors $x\otimes F$ with $x\in Q$. By \eqref{eq:delta} its pairing is the same formula with $x$ in the last slot. Only the $Y$ component of $x$ contributes. Hence on each sign restriction to $\ker m_2$ and the embedded dual is an arbitrary pairing of equally sized spaces. The generic choice of $t$ makes both pairings perfect.
+\end{proof}
+
+\begin{proposition}\label{prop:onto}
+The map $\pi:K\otimes_R K\to J$ is surjective.
+\end{proposition}
+\begin{proof}
+The image of $U^{\otimes2}$ consists of the products $m_2+m_3$. Multiplying by $P$ gives $J_4$ by Lemma~\ref{lem:quadrank}. Multiplying by $Q$ gives $\cV$ modulo $J_4$. Now Lemma~\ref{lem:correction} supplies $J_3$ modulo $\cV$, and the surjectivity of $m_2$ supplies $J_2$. These are all the layers.
+\end{proof}
+
+\section{Bounding the tensor square}\label{sec:tensor}
+
+Put $G=\bk\otimes_{\br}\bk$. The filtration on $K\otimes_R K$ generated by pairs of layers with sum at least the filtration index gives a surjection
+\begin{equation}\label{eq:gr}
+ G\longrightarrow\gr(K\otimes_R K).
+\end{equation}
+Indeed the leading classes of pure tensors generate the associated graded object and satisfy the balancing relations over $\br$. We need only the resulting upper bound. By Lemma~\ref{lem:gen}, $G$ is generated in degree two, where it has dimension $b^2$. Since $\br_4 K_1=0$, there are no degrees above five.
+
+In each block use the fixed basis $(l_{j1},l_{j2})$ of $L_j$ and write
+\[
+ u_j(v)=\sum_{h=1}^2 u_{jh}(v)\otimes l_{jh},\qquad
+ u_{jh}(v)=(x_{jh}(v),z_{jh}(v))\in X_j\oplus Z_j.
+\]
+For every fixed $j$, $(x_{j1},x_{j2}):U\to X_j^2$ is onto by genericity. We do not assume simultaneous surjectivity across all blocks.
+
+\begin{lemma}\label{lem:third}
+One has $\dim G_3\le4D$.
+\end{lemma}
+\begin{proof}
+A functional on $G_3$ is determined by its values on $q\cdot(u(v)\otimes u(v'))$. They can be expressed either by first multiplying $q$ with $u(v)$ or by first multiplying it with $u(v')$. By the description of $K_2$, these expressions are of the form
+\begin{equation}\label{eq:bal3}
+ \sum_{j,h} \ell_{jh}(v')\big(\mu_j(q_j,u_{jh}(v))\big)
+ =
+ \sum_{j,h} \ell'_{jh}(v)\big(\mu_j(q_j,u_{jh}(v'))\big),
+\end{equation}
+where $\ell_{jh},\ell'_{jh}:U\to P_j^\vee$ are linear.
+
+We first show that \eqref{eq:bal3} holds with $q$ varying over the whole of $T$. For a fixed pair $v,v'$ of basis vectors consider the map on $T$ taking $q$ to all arguments of $\ell,\ell'$ in \eqref{eq:bal3}. In a given block the kernel contains all pure cubic components vanishing on insertion of any of the four vectors $x_{jh}(v),x_{jh}(v')$. Such cubics have dimension at least $\binom{s-2}3$. Thus the rank of the map is at most
+\[
+ N\left(d-\binom{s-2}3\right)=504252<579915=y.
+\]
+It depends on the $u_j$ alone. The independent generic map from $Y$ therefore gives the entire image for every one of the finitely many basis pairs. This extends the equality to $T$ for those pairs and then for all $v,v'$ by bilinearity.
+
+We can now work in a single block and omit $j$. Write $q=(x,z)$ and write $\ell_h$ as the pair of maps $A_h:U\to(\Sym^2X)^\vee$ and $B_h:U\to\Sym^2 X$. The left side for this block is
+\[
+ \sum_h\left\{
+ A_h(v')(x,x_h(v))+
+ \big\langle z(x_h(v),-,-)+z_h(v)(x,-,-),\, B_h(v')\big\rangle
+ \right\},
+\]
+where the brackets denote evaluation. The right side uses the primed maps and exchanges $v,v'$.
+
+Set $x=0$ and let $z$ be arbitrary. In $\Sym^3 X$ we obtain
+\[
+ \sum_h x_h(v) B_h(v')=\sum_h x_h(v') B'_h(v).
+\]
+If $x_1(v')=x_2(v')=0$, surjectivity of $(x_1,x_2)$ and the domain property of $\Sym X$ imply $B_h(v')=0$ for both $h$. The same holds on the other side. Therefore the $B_h,B'_h$ factor through $X^2$. Taking one nonzero component at a time gives for every ordered pair $(h,l)$ an equation
+\[
+  \xi\,B_{hl}(\zeta)=\zeta\,B'_{lh}(\xi)\qquad(\xi,\zeta\in X).
+\]
+In the polynomial ring $\Sym X$, fixing $\xi\ne0$ and taking $\zeta$ independent shows that $\xi$ divides $B'_{lh}(\xi)$. Cancelling $\xi$ gives $B_{hl}(\zeta)=\zeta\,p_{hl}$ for a fixed $p_{hl}\in X$, and then $B'_{lh}(\xi)=\xi\,p_{hl}$. The space of possible $B,B'$ thus has dimension at most $4s$.
+
+In the kernel of the projection to $B,B'$ only the $A,A'$ terms remain. As above, these factor through $X^2$, and in each ordered pair their equation is
+\[
+ A_{hl}(\zeta)(x,\xi)=A'_{lh}(\xi)(x,\zeta).
+\]
+This is a trilinear form symmetric in two different pairs of variables and hence fully symmetric. The dimension is at most $4\dim Z$. Summing the bounds $4s+4\dim Z=4d$ over the blocks proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:fourth}
+One has $\dim G_4\le21$.
+\end{lemma}
+\begin{proof}
+A functional is determined by its values on $p\cdot(u(v)\otimes u(v'))$ for $p\in P$. Factoring first through $p u(v)$ or $p u(v')$ gives two maps
+\[
+ L,L':U\longrightarrow K_3^\vee=\cC .
+\]
+Denote their components in $T_j\otimes L_j^\vee$ by $L_{jh},L'_{jh}:U\to T_j$. By \eqref{eq:prod2} and nondegeneracy of the pairing on $P_j$, the two expressions agree for all $p$ precisely when
+\begin{equation}\label{eq:bal4}
+ \sum_{h=1}^2\mu_j(u_{jh}(v),L_{jh}(v'))
+ =
+ \sum_{h=1}^2\mu_j(u_{jh}(v'),L'_{jh}(v))
+ \quad\text{for all }j,v,v'.
+\end{equation}
+It suffices to bound the dimension of the solution space of pairs $L,L'$.
+
+\smallskip
+\noindent\emph{A specialization for this rank bound.}
+Partition the $63$ blocks into seven groups of nine. Identify the $X_j$ in their given bases. Within each group take the maps $(x_{j1},x_{j2})$ equal, and take the seven resulting maps jointly surjective to seven copies of $(k^s)^2$. This is possible since $14s=896<b$. Keep the $Z_j$ coordinates generic. This ensures independence of the $2b$ vectors in each $T_j$ since $\dim Z_j>2b$. Keep the maps from $Y$ generic as well. The proof of Lemma~\ref{lem:maps} uses only these independence properties of the $u_j$, so $\cC$ has the same dimension and the same support and intersection properties. We need no assertion about Lemma~\ref{lem:quadrank} at this specialization.
+
+We bound the dimension of \eqref{eq:bal4} at this specialization. Indeed, a basis of $\cC$ can be selected from the columns of $\Phi_1$ there. The selected columns remain a basis generically because the dimension is the same. In these bases \eqref{eq:bal4} is a system of linear equations in the coordinates of $L,L'$ with polynomial coefficients in the parameters, so its generic kernel dimension is no greater than the specialized one.
+
+\smallskip
+\noindent\emph{Comparison in each block.}
+Fix $j$ and temporarily omit it. Comparing $\Sym^2X$ components gives
+\[
+ \sum_h x_h(v)L_h(v')_X=\sum_h x_h(v')L'_h(v)_X .
+\]
+As in Lemma~\ref{lem:third}, using now degree two in the polynomial ring, this implies the existence of scalars $c_{hl}$ such that
+\[
+ L_h(v')_X=\sum_l c_{hl}x_l(v'),\qquad
+ L'_l(v)_X=\sum_h c_{hl}x_h(v).
+\]
+In fact the individual equations are $\xi B(\zeta)=\zeta B'(\xi)$ with $B,B'$ linear endomorphisms of $X$, so the common multiplier is a scalar. Subtract the two local maps
+\begin{equation}\label{eq:scalars}
+ v'\longmapsto\sum_l c_{hl}u_l(v'),\qquad
+ v\longmapsto\sum_h c_{hl}u_h(v)
+\end{equation}
+in the respective components, for the moment without claiming that these maps lie in $\cC$. They satisfy \eqref{eq:bal4} by symmetry of $\mu_j$. The residuals take values in $Z$. Each residual vanishes whenever the two local $x$ components of its input vanish. For example, if $x_1(v')=x_2(v')=0$ then the right side of the residual equation is zero because it pairs two cubic components. Varying the two $x_h(v)$ independently forces every contraction of each residual cubic at $v'$ to be zero.
+
+\smallskip
+\noindent\emph{Gluing the scalar matrices.}
+Restore $j$ in the notation and choose $v_0\ne0$ in the common kernel of the seven maps. The preceding conclusion implies
+\[
+ L_{jh}(v_0)=\sum_l c_{jhl}u_{jl}(v_0)
+\]
+for all $j,h$. The left side, considered over all blocks, lies in $\cC$ and the right side lies in $\bigoplus_j A_j\otimes L_j^\vee$. By Lemma~\ref{lem:maps}(ii) it comes from $Q_0\otimes\EE_1$. In a basis of $U$ beginning with $v_0$, the vectors $u_{jl}(v)$ for basis vectors $v$ and $l=1,2$ are independent in each $T_j$. Reading just the coefficients for $v_0$ gives
+\begin{equation}\label{eq:glue}
+ c_{jhl}=\alpha_j F(l_{jh},l_{jl})
+ \qquad (1\le j\le N,\ h,l=1,2)
+\end{equation}
+for a single $F\in\dd_2$. To spell out this step, a tensor
+$(v_0\otimes\lambda)\otimes[A]$ in $Q_0\otimes\EE_1$ has coefficient
+$\lambda(l_{jl})\,\alpha_j(A l_{jh})$ on $u_{jl}(v_0)$ in component $h$. Such tensors give exactly \eqref{eq:glue}.
+
+It follows that both families in \eqref{eq:scalars} belong to $\cC$ for \emph{every} input, by the same formula with $F$ and its opposite. Thus the residual maps have values in $\cC$. Inputs whose $x$ components are supported on at most one group span $U$, by joint surjectivity of the seven maps. Each residual on such an input is supported on at most nine blocks and hence is zero by Lemma~\ref{lem:maps}(ii). Therefore $L,L'$ are completely determined by \eqref{eq:glue}, which depends only on a class in $\EE_2$. This gives the bound $21$.
+\end{proof}
+
+\begin{lemma}\label{lem:fifth}
+One has $G_5=0$.
+\end{lemma}
+\begin{proof}
+The map
+\[
+ \iota:U\otimes\EE_1\longrightarrow B^\vee,\qquad
+ v\otimes[A]\longmapsto\sum_i a(A e_i,q_i(v))
+\]
+is well-defined and injective since the only relations of $a$ on $Q_0$ are the scalar maps for each $v$, by Lemma~\ref{lem:maps}(i). A functional on $G_5$ is determined by its values on $\beta\cdot(u(v)\otimes u(v'))$ for $\beta\in B$. Factoring on the two sides through $K_4$ and using $K_4^\vee=\EE_1$ gives linear maps $F,F':U\to\EE_1$ with
+\[
+ \beta\big(\iota(v\otimes F(v'))\big)
+ =\beta\big(\iota(v'\otimes F'(v))\big).
+\]
+This holds for every $\beta$, so $v\otimes F(v')=v'\otimes F'(v)$ for all $v,v'$. Since $b>1$, independent inputs force both maps to vanish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:ring} gives the Hilbert function and the socle. By \eqref{eq:gr} and Lemmas~\ref{lem:third}--\ref{lem:fifth},
+\[
+  \dim(K\otimes_R K)\le\dim G\le b^2+4D+21=\dim J .
+\]
+Proposition~\ref{prop:onto} makes $\pi$ surjective, so it is an isomorphism.
+Lemma~\ref{lem:criterion} gives $\Tor_1^R(E,E)=\Tor_2^R(E,E)=0$
+and therefore the two Ext vanishings. The generic conditions hold
+simultaneously on a nonempty open subset of an affine space over $\kk$.
+As $\kk$ is infinite, this subset contains a rational point.
+
+For clarity, finite self-injective dimension would give a finite
+injective resolution of $R$ by finite modules. Indeed every finite module
+embeds in a finite sum of copies of $E$ by dualizing a free cover of
+its dual. Here $E$ is injective by $\Hom_R(-,E)\simeq\Hom_{\kk}(-,\kk)$.
+Repeat on cokernels. Under a finite bound the last cokernel is injective
+by dimension shifting. A finite injective module is a summand of such
+a sum, so dualizing gives $E$ a finite projective resolution.
+In a minimal finite free resolution over this local ring a nonzero last
+free term in positive degree is impossible. Its differential has entries
+in $\m$ and kills a nonzero socle multiple of a basis vector, contradicting
+injectivity. Thus $E$ is free, of rank one by dimension. But
+$\Soc E=(R/\m)^\vee$ has dimension one whereas $\dim_{\kk}\Soc R=3$.
+This proves the assertion on self-injective dimension.
+\end{proof}
+
+\begin{proposition}\label{prop:thirdnonzero}
+For the example constructed above, including the specialization in Proposition~\ref{prop:rational}, the groups $\Ext^i_R(E,R)$ are nonzero for every $i\ge3$. More precisely,
+\[
+ \dim_k\Ext^3_R(E,R)\ \ge\ 1\,014\,439\,130\,292.
+\]
+\end{proposition}
+\begin{proof}
+Put $n=\dim_k R$, $K_i'= \Omega_R^i E$ in a minimal resolution, and $\beta_i=\mu_R(K_i')$. Thus $K_0'=E$, $K_1'=K$ and $\beta_0=3$. Lemma~\ref{lem:gen} and successive lifting through the filtration give $\beta_1=b$ and $\dim_k\m K/\m^2K=2f$. The map
+\[
+ K_{i+1}'/\m K_{i+1}'\longrightarrow
+ \ker(\m R^{\beta_i}/\m^2 R^{\beta_i}\to\m K_i'/\m^2 K_i')
+\]
+is surjective by minimality and exactness. Thus $\beta_2\ge be-2f=771\,954\,372$. For $i\ge1$, the inclusion $K_i'\subset R^{\beta_{i-1}}$ more generally gives
+\[
+  \beta_{i+1}\ge e\beta_i-n\beta_{i-1}.
+\]
+Since $eb>6n$ and $e^2>4n$, induction gives $\beta_i>e\beta_{i-1}/2$ for $i\ge2$.
+
+By dimension shifting, $\Tor_{i+1}^R(E,E)$ for $i\ge2$ is the kernel of
+$K_i'\otimes_R K\to K^{\beta_{i-1}}$. The domain has dimension at least $b\beta_i$ by reduction modulo $\m$, whereas the target has dimension $2n\beta_{i-1}$. Thus the kernel is nonzero. For $i=2$ the cokernel is $K\otimes_R K$, of known dimension. This gives the improved lower bound
+\[
+ b(be-2f)-2nb+b^2+4D+21
+\]
+for the dimension of the third self-Tor. Apply Lemma~\ref{lem:criterion}.
+\end{proof}
+
+\subsection*{An entire family with fixed associated graded algebra}
+
+The argument also gives an exact description of how the two groups change when the cubic term varies. Keep the maps $u_j,\eta_j$ fixed at a common choice satisfying all the generic rank conditions. For instance use their entries as independent indeterminates. Vary $t$ over the whole linear space of allowed tensors, including zero. Denote by $A_\pm(t)$ the two maps of Lemma~\ref{lem:correction} without the assumption that they are invertible.
+\begin{proposition}\label{prop:jump}
+For every such $t$ one has
+\[
+ \dim\Ext^1_{R_t}(D R_t,R_t)=\dim\Ext^2_{R_t}(D R_t,R_t)
+   =\operatorname{corank} A_+(t)+\operatorname{corank} A_-(t).
+\]
+Every common dimension from $0$ to $702009$ occurs with the same associated graded algebra. In particular the example with the two vanishings is not isomorphic to its associated graded algebra.
+\end{proposition}
+\begin{proof}
+The bound from Section~\ref{sec:tensor} is independent of $t$. The tensor square has a quotient of dimension $b^2$ on reduction modulo $\m$. The image of its radical under $\pi$ is exactly $\cV\oplus J_4$, for multiplication by $Q$ and $P$ supplies these spaces as in Proposition~\ref{prop:onto}, and products of positive filtration degree can give no more. Thus its dimension is at least $b^2+4D+21$, so equality holds for all $t$. The image of $\pi$ modulo $\cV\oplus J_4$ is the image of $(m_2,m_3\bmod\cV)$ on $U^{\otimes2}$. Its codimension in $J_2\oplus(J_3/\cV)$ is the indicated sum. Since source and target of $\pi$ have equal dimension, the kernel has the same dimension as the cokernel. Both are annihilated by $\m$, since $\pi$ restricts to an isomorphism of radicals. Apply Lemma~\ref{lem:criterion}.
+By \eqref{eq:pairing} the map from $t$ to the pair of matrices is a linear surjection. The two sizes are $89586$ and $612423$. At $t=0$ both matrices vanish and $R_0=\gr_{\m} R_t$, which proves the final assertion.
+\end{proof}
+
+In particular the construction gives a flat family over the affine line in which the two groups change together as $t=\lambda t_0$ varies with both maps for $t_0$ invertible. The underlying vector space and the powers of the maximal ideal are fixed, and the multiplication depends polynomially on $\lambda$.
+
+\subsection*{A second verification by explicit bar boundaries}
+
+We give a chain-level check of the passage from the graded to the filtered algebra. This uses the same graded linear algebra, but does not use \eqref{eq:gr} for the filtered tensor product or Proposition~\ref{prop:onto}. In particular it locates the part of the differential responsible for both vanishings.
+
+Give $E$ the vector-space weights $E_i=(R_{4-i})^\vee$, with $R_j$ denoting the $j$-th layer. Each $\lambda_{e_i}$ has weight zero. Write $\lambda_i=\lambda_{e_i}$. Use the normalized two-sided bar chains
+\[
+ C_a=E\otimes\m^{\otimes a}\otimes E,
+ \qquad \lambda[r_1|\cdots|r_a]\nu\in C_a .
+\]
+In this notation the boundary acts by multiplying adjacent entries, with signs starting at $+$ on the left. These chains compute self-Tor since $R=k\oplus\m$ is augmented. The weight is the sum of the weights of all entries, including both ends. Write the boundary as $\partial_0+\partial_1$, where the subscripts are changes of weight. The first is the bar boundary for $\br$ and $D\br$. Indeed the correction $QQ\to B$ raises weight by one, as does its transpose in the action on $E$, from $B^\vee$ to $Q^\vee$ on multiplication by $Q$.
+
+The two relevant homology spaces of $\partial_0$ are concentrated in single weights.
+\[
+ H_2(C,\partial_0)=\ker m_2\ \text{in weight }2,\qquad
+ H_1(C,\partial_0)=J_3/\cV\ \text{in weight }3.
+\]
+To see this, work entirely in the graded algebra. The image of $G$ in $J$ is $J_2\oplus\cV\oplus J_4$ by surjectivity of $m_2$ and multiplication by $Q,P$. The maps in weights three and four must be injective by Lemmas~\ref{lem:third} and~\ref{lem:fourth}, since their images have dimensions $4D$ and $21$. Weight five vanishes by Lemma~\ref{lem:fifth}. Now use Lemma~\ref{lem:criterion} for the graded algebra.
+
+For $T=\sum_{v,v'} T_{vv'}v\otimes v'\in\ker m_2$, using basis vectors of $U$, put
+\[
+ z(T)=\sum_{v,v',i,j}T_{vv'}\lambda_i[q_i(v)|q_j(v')]\lambda_j.
+\]
+The end terms vanish separately for $\partial_0$ and $\partial_1$ since $\sum_i q_i(v)\lambda_i=0$ in both algebras and the correction has no top component. The middle term for $\partial_0$ vanishes by $m_2(T)=0$. These cycles are independent as $T$ runs through a basis of $\ker m_2$, and there are no boundaries in weight two from $C_3$. Thus they give all of the displayed second homology. Here we use injectivity of $v\mapsto\sum_i\lambda_i\otimes q_i(v)$ for the independence of the chains.
+
+For a matrix $M\in J_3$ the chain
+$c(M)=\sum_{i,j}\lambda_i[M_{ij}]\lambda_j$
+is a cycle. Its class for $\partial_0$ corresponds to $M$ modulo $\cV$. In fact, lift the left entries $\lambda_i$ to the free cover and take the boundary. The resulting element of $\bk\otimes_{\br}D\br$ is the sum of the columns of $M$ tensored with their $\lambda_j$, which is precisely the connecting map in Lemma~\ref{lem:criterion}. We now have the exact chain identity
+\[
+                 \partial_1 z(T)=-c(m_3(T)).
+\]
+The induced map on the two displayed homology spaces is an isomorphism by Lemma~\ref{lem:correction}.
+
+For completeness, fix $a\in\{1,2\}$ and take a cycle in $C_a$ of the filtered complex. Its lowest weight part is a $\partial_0$-cycle. If that part is a $\partial_0$-boundary, subtract a full boundary of a homogeneous preimage, raising the lowest weight. In degree two the only other possibility would be a nonzero $z(T)$ in weight two. The weight-three cycle equation would then make $\partial_1 z(T)$ a $\partial_0$-boundary, which is impossible. In degree one the remaining weight-three class can be removed by subtracting the full boundary of an appropriate $z(T)$. The weights are bounded in each chain degree, so every cycle in the fixed $C_a$ is a boundary. This proves only the claims in degrees one and two. In particular, elimination of weight greater than two in homological degree two uses preimages in $C_3$.
+
+\section{Explicit coordinates and consequences}\label{sec:explicit}
+
+Here are optional coordinates for the construction that avoid any basis choice in a quotient. For $B$, use the realization
+\[
+ B=\{\beta\in (W\otimes Q)^\vee:\ \sum_i\beta(e_i,q_i(v))=0
+                                      \text{ for all }v\in U\}.
+\]
+Take ordinary matrix units on the $Y$ coordinates. On the three $Q_0$ coordinates belonging to each basis vector of $U$, take the six off-diagonal units together with $E_{11}-E_{33}$ and $E_{22}-E_{33}$. The value of $q p$ on $e_i\otimes x$ is obtained from \eqref{eq:prod2} with $c_j=\alpha_j(e_i)x_j$. The value of $\delta(q,q')$ there is $t_{e_i}(q,q',x)$. In particular no matrix of rational functions needs to be inverted in the multiplication table.
+
+For the cubic parameters let $F\in\dd_2$ have entries $F^k_{ij}$, and put
+\[
+ r_j=\sum_i F^i_{ij},\quad s_i'=\sum_j F^j_{ij},\quad
+ \ell=(3r-s')/8,\quad h=(3s'-r)/8.
+\]
+The map
+\[
+ (\Pi F)(x,x')=F(x,x')-x\ell(x')-x'h(x)
+\]
+is a projection onto the subspace with both contractions zero and has kernel $\ttt_2$. It commutes with exchange of the two inputs.
+Take a linear functional $\Xi$ on $U^{\otimes2}\otimes Y\otimes\dd_2$ with independent indeterminate coefficients in the ordinary bases. In \eqref{eq:pairing} use
+\[
+ \Xi(v,v',y',\Pi F)+\Xi(v',v,y',\Pi F^\mathrm{op}).
+\]
+This yields every allowed pairing since $2$ is invertible. The right hand side on the elementary maps defines the entries of $t$ directly. The parameters may be redundant. With this prescription one takes $k$ to be the rational function field over $\kk$ in precisely the coefficients of $u_j,\eta_j,\Xi$.
+Equations \eqref{eq:mu} and \eqref{eq:prod1}--\eqref{eq:prod4} now give a finite indexed multiplication table consisting entirely of polynomials of degree at most two in these indeterminates.
+
+\subsection*{A single multiplication table over the rational numbers}
+
+The following specialization eliminates all transcendental parameters. It is intentionally large so that it can be specified by a formula without any search for nonzero minors. Use the standard bases of $X_j$, coordinates on a symmetric trilinear form given by its values at unordered basis triples, and the monomial basis of $\Sym^2 X_j$ with its dual. Write the indeterminates in the order
+\[
+ \text{entries of }u_j,\qquad
+ \text{entries of }\eta_j,\qquad
+ \text{entries of }\Xi
+\]
+and use any fixed order within the three lists. For example, use lexicographic order on block, column, $L_j$ index, and $T_j$ index for $u_j$, with $X_j$ preceding $Z_j$, lexicographic order on block, column and $T_j$ index for $\eta_j$, and lexicographic order on the displayed tensor slots for $\Xi$. In $Z_j$ use the lexicographic order of nondecreasing triples, and in $\dd_2$ order the elementary maps by output, first input and second input. Start numbering at $0$. Put
+\begin{equation}\label{eq:integers}
+ n_0=2\,596\,297,\qquad M=n_0^4,\qquad
+ d_0=2M+1,\qquad z_0=10^{80M},\qquad
+ \text{parameter }i=z_0^{\,d_0^i}.
+\end{equation}
+
+\begin{proposition}\label{prop:rational}
+The table \eqref{eq:prod1}--\eqref{eq:prod4} in the fixed bases just given, with \eqref{eq:integers}, is an example over $\kk$ satisfying Theorem~\ref{thm:main}.
+\end{proposition}
+\begin{proof}
+The abstract coordinates of $Q$ and the above basis of $B$ are fixed. Thus all products have polynomial coefficients, so the identities of an algebra hold under specialization. Write $\|p\|_1$ for the sum of absolute values of the coefficients of a polynomial. Eight times each structure constant is an integer polynomial of degree at most two and norm less than $10^{40}$. Here are details for this coarse estimate. Put $C=10^9>63^5$. The $T_j$ coordinates of a $Q$ basis vector have norm at most $2C$ from the chosen basis of $L_j$. The two components of \eqref{eq:mu} have coordinate norms at most $8sC^2$. For $qp$, pairing with a basis vector of $P$ uses one block and introduces at most one more factor $C$. The products $pp'$ and $q\beta$ have norm at most $C$. For an elementary $F$, the sum of the absolute values of the entries of $\Pi F$ is at most four, and its denominator divides eight. Thus the $\delta$ part has norm at most eight. Extracting $B$ coordinates uses only individual entries.
+
+Use the matrices of the three leading multiplication maps $Q\otimes Q\to P$, $Q\otimes P\to B$, $P\otimes P\to W^\vee$, the matrix testing the socle by multiplication by all positive basis elements, and the three differentials in homological degrees $1,2,3$ of the two-sided bar complex
+\[
+ \cdots\longrightarrow E\otimes R^{\otimes 3}\otimes E
+ \longrightarrow E\otimes R^{\otimes 2}\otimes E
+ \longrightarrow E\otimes R\otimes E
+ \longrightarrow E\otimes E.
+\]
+This complex computes $\Tor^R(E,E)$ by the free bar resolution. Its entries are signed sums of at most four structure constants, since the $E$ action uses the transposed table. Every minor in these matrices has size at most $M$ since the largest target in the displayed differentials has dimension $n_0^4$.
+
+Multiply each matrix by eight. A minor of size $r\le M$ is an integer polynomial of total degree at most $2M$ with norm at most
+$r!\,10^{41r}<10^{80M}$, since $M<10^{26}$. Replacing parameter $i$ by $z^{d_0^i}$ preserves distinct monomials by uniqueness of base-$d_0$ digits. A nonzero resulting integer polynomial cannot vanish at $z_0$ since the leading coefficient has absolute value at least one, and the norm of all lower coefficients is less than $z_0$. Thus every relevant rank is preserved, including the differential out of bar degree three. The same bound applies to the leading maps $Q\otimes K_1\to P\otimes W$, $Q\otimes K_2\to B\otimes W$ and $P\otimes K_2\to W^\vee\otimes W$ in Lemma~\ref{lem:gen}. The spaces in \eqref{eq:K} are fixed in the abstract coordinates, since the binary product projected to $W^\vee$ is fixed. As basis vectors of $K_1$ use $\sum_i q_i(v)\otimes e_i$ on the basis of $U$, and for $K_2$ use the two displayed vectors of $L_j$ in each block. Each entry introduces at most three terms with an extra factor bounded by $C$, still within $10^{41}$ by the preceding estimates. Consequently the higher nonvanishing argument applies to this specialization as well.
+\end{proof}
+
+\begin{corollary}
+The conclusions of Theorem~\ref{thm:main}, with $\kk$ replaced by the new ground field, hold over every characteristic-zero field and over finite fields of every sufficiently large prime characteristic.
+\end{corollary}
+\begin{proof}
+Choose a rational specialization in the open set of the theorem. Base change gives the characteristic-zero assertion. For the second assertion, invert the finitely many primes needed to define the multiplication table and the dual action matrices, and to keep the nonzero minors used to compute dimensions and ranks. More explicitly, one may compute the two self-Tor groups by the finite fragment through degree three of the two-sided bar complex over the field, using $E$ at both ends. Its finitely many matrices have rational entries. Their ranks, and the ranks determining the socle, are preserved modulo all but finitely many primes. The algebra identities and nilpotence of the positive layers persist as well.
+\end{proof}
+
+\begin{corollary}
+For every integer $h\ge5$ there is a rational example of type three and Loewy length $h$ with precisely the first two positive groups vanishing.
+\end{corollary}
+\begin{proof}
+Take the rational example $R$ and tensor it over $\kk$ with
+$A=\kk[x]/(x^{h-4})$. The maximal ideal of $R\otimes A$ is generated by $\m$ and $x$ and its last nonzero power is $\m^4 x^{h-5}$. The socle is $\Soc(R)x^{h-5}$, as is seen by first imposing annihilation by $x$. The functional extracting the coefficient of $x^{h-5}$ identifies $DA$ with $A$. Thus the new canonical module is $E\otimes A$. Tensoring a finite-rank free resolution termwise over $\kk$ with $A$ now identifies each of the new Ext groups with the original one tensored with $A$.
+\end{proof}
+
+\begin{remark}\label{rem:odd}
+The construction with generic labels works over every infinite field of odd characteristic. Use labels $(1,t_j,t_j^5)$ with independent parameters and take $Z_j=(\Sym^3 X_j)^\vee$ as the space of symmetric trilinear maps, without identifying invariants with coinvariants. Any three labels have nonzero determinant, since the generalized Vandermonde determinant is a nonzero polynomial in independent variables in every characteristic. Lemma~\ref{lem:trace} uses only divisibility and multidegrees. The proof of Lemma~\ref{lem:five} uses only independence of triples once the points have been chosen. The mixed map in Lemma~\ref{lem:quadrank} is multiplication into $\Sym^3 X_j$, also in characteristic three. All subsequent equations use contractions of multilinear forms. In \eqref{eq:pairing} division by two suffices to separate the two signs. Thus the same nonempty-open argument gives examples over the given infinite field, and also over sufficiently large finite extensions of any field of odd prime cardinality.
+
+In particular, if the residue field is allowed to be a finite extension of the ground field, there are counterexamples over every field of characteristic different from two. For a finite field $k$ of odd characteristic, take a point of the nonempty open set over its algebraic closure. The finitely many coordinates lie in a finite extension $l/k$. Regard the resulting $l$-algebra as a $k$-algebra. Composition with a nonzero $k$-linear map $\lambda:l\to k$ induces an $R$-isomorphism
+$\Hom_l(R,l)\to\Hom_k(R,k)$. Indeed every nonzero $l$-linear functional on $R$ is onto $l$, so composition is injective, and the dimensions over $k$ agree. This change of ground field preserves both Ext groups and the type.
+
+There is a specific obstruction to this parameter choice in characteristic two. Suppose the layer ranks of the construction hold there, including the generation of $\bar K$ in degree one and $J_2=\bigoplus_j P_j\otimes L_j^{\otimes2}$. The flip-stable space $J_2$ is a direct summand of $J/\m J$ since $J$ splits by layers and $\m J$ is contained in layers at least three. If both groups vanished, this quotient would be isomorphic under the flip to $U^{\otimes2}$. For a space with involution $\tau$ in characteristic two, the dimension of $\ker(1-\tau)/\im(1-\tau)$ is additive on direct sums and equals $\dim V$ on $V^{\otimes2}$ with the flip. Consequently $b\ge2f$, contrary to the parameters. This obstruction concerns only this construction.
+
+A separate companion note, \emph{The characteristic-two obstruction in
+Loewy length five}, Theorem 1, treats all finite-dimensional commutative
+local algebras in characteristic two satisfying $\m^5=0$. Under this
+hypothesis the two vanishings force Gorensteinness. That argument does
+not require the layer hypotheses above. It gives no assertion for
+$\m^5\ne0$ and is outside the Lean proof.
+\end{remark}
+
+\begin{proposition}\label{prop:grid}
+Let $n=2596297$. There is an example with the properties of Theorem~\ref{thm:main} over $\kk$ in which all structure constants are integers of absolute value less than $10^{70}$. There is also such an algebra with the stated Hilbert function and both vanishings over every finite field of odd order $q>25n^2$, with no residue extension. In particular, for any finite field of odd characteristic a residue extension of degree at most $30$ suffices.
+
+The small integral coefficients and the bound on residue extension
+degree concern this existence result for the stated sizes. They give
+no coefficient bound on the power substitution in Proposition~\ref{prop:rational}
+and no uniform bound for the general type construction.
+\end{proposition}
+\begin{proof}
+We use smaller matrices for this existence bound. Work in the abstract coordinates for $Q,B$ of this section. In the finite field case use variable labels $\alpha_j=(1,x_j,y_j)$ with the corresponding kernel bases $(-x_j,1,0),(-y_j,0,1)$. For fixed odd characteristic the generic assertions hold by Remark~\ref{rem:odd}, since $(x_j,y_j)=(t_j,t_j^5)$ is one specialization giving the required ranks. All structure constants have degree at most five in the parameters including the labels. The $Q$ coordinates in $T$ have degree at most two, $\mu$ contributes at most four, and the formula for $qp$ introduces at most one more label factor.
+
+For \emph{all} parameter values the projection of a binary product to the fourth layer uses only $pp'$ and $q\beta$ among positive layers. In the latter product $a(w,q)$ is read in the fixed quotient of $W\otimes Q$ by the abstract $u(U)$. In particular the map $q\mapsto a(e_1,q)$ is still injective there, since a nonzero relation has no missing coordinate. As each label is nonzero, the socle test and \eqref{eq:K} still apply. We have $\dim K=2n$, and $\dim J=j_0=13297998$ by the same row and column tests. Indeed only $K_2$ varies, with $J_2$ still a sum of the corresponding tensor squares with $P_j$ coefficients. The bases of $K$ can be chosen with entries of degree at most one and a fixed coordinate retraction, using the last two coordinates on each $L_j$ and fixed bases otherwise.
+
+Use the following two matrices over the ground field, writing $K^{\otimes2}$ for the ground-field tensor square.
+\[
+\begin{gathered}
+ R\otimes K^{\otimes2}\xrightarrow{\,B_1\,} K^{\otimes2}
+       \xrightarrow{\,B_2\,} F\otimes_R F ,\\
+ B_1(a\otimes x\otimes y)=ax\otimes y-x\otimes ay,\qquad
+ B_2(x\otimes y)=\pi(x\otimes_R y).
+\end{gathered}
+\]
+The entries have degrees at most six and seven, respectively. For $B_1$ the factor left untouched has constant coordinates in the chosen basis of $K$. For $B_2$ one uses two basis vectors inside $F$. Generically the ranks are $4n^2-j_0,j_0$ by the tensor criterion. Retain one nonzero minor of each of these sizes. Also retain full-rank minors of the three leading product maps of Proposition~\ref{prop:rational}. The product of the five minors is a nonzero polynomial of degree at most
+\[
+            6(4n^2-j_0)+7j_0+5(f+H+3)<25n^2 .
+\]
+Where it is nonzero, composition zero and $\im B_2\subseteq J$ force the same ranks, giving both vanishings. The leading products give the Hilbert function.
+
+A nonzero polynomial of degree less than the cardinality of a finite set in the field cannot vanish on the entire Cartesian power of that set, by induction on the number of variables. Apply this with the full finite field, and note that $3^{30}>25n^2$.
+
+Over $\kk$ fix the original labels. The five matrices now have entries of degree at most two, so the product of minors has degree at most $2(4n^2+f+H+3)<9n^2$. Take all parameters from $0,8,\ldots,72n^2$. All table entries are integers, since only the cubic term has a denominator, dividing eight. The norm estimate of Proposition~\ref{prop:rational} gives the bound $10^{40}(72n^2)^2/8<10^{70}$. This proves existence of a small-coefficient choice without specifying which point of the grid to use. The explicit table \eqref{eq:integers} does not require a search.
+\end{proof}
+
+The construction distinguishes the two low degrees from the problem of vanishing in every positive degree. It leaves open the existence of a uniform longer initial test. Another question is how small the length and embedding dimension can be when the first two groups vanish. In the present construction the use of many blocks serves to make several different linear interpolation problems solvable at the same time.
+
+\section{Varying the type and both extension lengths}\label{sec:range}
+
+We now prove Theorem~\ref{thm:range}. Work over an infinite field of characteristic different from two. Fix the type $r\ge3$, put $l=r-1$, and write
+\[
+                p_i^+=i(i+1)/2,\qquad p_i^-=i(i-1)/2 .
+\]
+The letter $t$ continues to denote the cubic correction tensor. We specify size conditions for the construction and then realize them by integers. No division by $r$ or $r\pm1$ in the ground field will be needed.
+
+\subsection{Interpolation and sizes}
+
+Replace $W$ by $k^r$. Choose the labels $\alpha_j$ generically in the chart with first coordinate one in $W^\vee$, and use $l$ basis vectors for $L_j=\ker\alpha_j$. The definitions of $\dd_i,\ttt_i,\EE_i$ are unchanged. For $1\le i\le3$ we have
+\[
+                \dim\EE_i=r^{i+1}-i r^{i-1}.
+\]
+Indeed the trace argument of Lemma~\ref{lem:trace} works by completing the inputs to $r$ vectors. The determinant of the generic $r$ by $r$ matrix is irreducible by the same product-of-matrices argument using intermediate dimension $r-1$. Vanishing of the evaluations on all labels still says that the output belongs to the span of the inputs. On the affine chart use the basis $e_i-\alpha(e_i)e_1$, $2\le i\le r$, of each kernel. All evaluations in these bases are polynomials of total degree at most four. Thus any $\binom{r+3}4$ generic points are enough for simultaneous injectivity in these tests. In fact point evaluations span the dual of polynomials of degree at most four in $r-1$ variables over an infinite field, so one can select a basis among them.
+
+Any $r$ labels are independent. Hence $\EE_0$ on $r$ labels and $\EE_1$ on $r+1$ labels give injections, the latter by the projective frame argument. On at most $r+2$ labels, $\EE_2$ gives a surjection. To see this on $r+2$, fix a target $j$ and two distinct other labels $p,q$. Use $F(x,x')=\alpha_p(x)\alpha_q(x')w$, with $\alpha_j(w)=1$ and $w$ in the kernels of the $r-1$ labels apart from $j,p,q$. The value is supported at $j$. As $p,q$ vary these values span $(L_j^\vee)^{\otimes2}$, since for each $p$ the remaining $q$ give a spanning set on $L_j$, and the $p$ do also.
+
+Use the same blocks as in \eqref{eq:mu}, taking $Z_j=(\Sym^3 X_j)^\vee$ in every characteristic under consideration. Let $S$ grow through positive integers. For fixed positive constants assume
+\[
+ s_j=\dim X_j=S+O(1),\qquad N\sim c_N S,\qquad
+ b=\dim U\sim c_b S^2,\qquad e=\dim Q\sim c_e S^4 .
+\]
+Here the error for $s_j$ is uniform. Set
+\[
+\begin{gathered}
+ d_j=s_j+\binom{s_j+2}3,\qquad D=\sum_jd_j,\qquad
+ f=\sum_j s_j(s_j+1),\qquad L=D-f=\sum_j\binom{s_j}3,\\
+ y=\dim Y=e-rb,\qquad H=re-b .
+\end{gathered}
+\]
+We impose the limiting condition
+\begin{equation}\label{eq:limit}
+                  D/y\longrightarrow r^2/(r-1).
+\end{equation}
+All arguments below are for sufficiently large $S$, with $r$ fixed.
+
+\subsection{The rank arguments in arbitrary type}
+
+We detail the changes in Sections~\ref{sec:blocks}--\ref{sec:tensor}. Partition the blocks as evenly as possible into $g=r^2+1$ groups. Each $T_j$ has $d_j>lb$ and $d_j<y$. After deleting any one group, the number of remaining labels tends to infinity, and
+\[
+ \frac{\sum_{j\text{ remaining}}(d_j-lb)}{y}
+ \longrightarrow \left(1-\frac1g\right)\frac{r^2}{r-1}
+   = r+1+\frac{1}{(r-1)(r^2+1)} .
+\]
+Here $Nlb=O(S^3)$, and the uniform leading term of $d_j$ ensures the indicated fraction survives deletion. Also $r^2/(r-1)<r+2$. The cyclic assignments of Lemma~\ref{lem:maps} now use at least $r+1$ occurrences for the injectivity tests modulo $A_j$, and at most $r+2$ for surjectivity of $\rho_2$. In the $Q_0$ argument, the $lb$ local vectors are independent and the extra trace summand still gives exactly the kernel. The rank there is $b(r\dim\EE_i-r^i)$ for $i=0,1,2$. Consequently
+\[
+    \ker a=u(U),\quad \dim B=H,\quad \dim\cC=rH-e .
+\]
+The same intersection and lifting statements hold, including \eqref{eq:inj}, and $\cC$ has no nonzero element supported on a single group.
+
+For the quadratic product in Lemma~\ref{lem:quadrank}, a functional of either symmetry defining a form of rank $w$ has transcendence degree at most
+\[
+                  \min\{p_l^+f,\ p_l^+(\max_j s_j)w\}
+\]
+over the field of the labels. Indeed a mixed block has rank at least $2s_j$ and uses at most $p_l^+s_j(s_j+1)$ parameters. A pure block of rank $w_j$ uses at most $l s_j w_j$ parameters by independent columns. The loss for the isotropic columns is at least $\binom b2$ if $w\ge2b$ and at least $(b-1)w/4$ otherwise. These strictly exceed the respective bounds since $f=O(S^3)$ and $b\sim c_b S^2$. Thus $m_2$ is surjective.
+
+Use \eqref{eq:prod1}--\eqref{eq:prod4} with the trace condition summed over $1,\ldots,r$. The arguments of Proposition~\ref{prop:ring} and Lemma~\ref{lem:gen} give a local algebra of type $r$ and Loewy length five, and $\bk$ is generated by $K_1$. In particular $K_3^\vee=\cC$ and $K_4^\vee=\EE_1$. Again $J_1=0$ and
+\[
+ J_2=\bigoplus_j P_j\otimes L_j^{\otimes2},\qquad
+ \cV=QJ_2,\qquad J_4=PJ_2,\qquad \dim J_4=r^3-2r .
+\]
+The contraction on each sign in layer three is onto. Each off-diagonal test in its dual kernel gives an element of $\ker a$ supported on two indices, hence zero since $r\ge3$. Write $k_\pm$ for the dimensions of the two signs of $\ker m_2$ and $c_\pm$ for those of $J_3/\cV$. Then
+\begin{equation}\label{eq:rect}
+ k_\pm=p_b^\pm-p_l^\pm f,\qquad
+ c_\pm=p_r^\pm H-re-p_l^\pm D .
+\end{equation}
+The proof of Lemma~\ref{lem:correction} through \eqref{eq:pairing} shows that $t$ can give any pair of maps $A_\pm:k^{k_\pm}\to k^{c_\pm}$, independently. Here one extends bilinear pairings on the two eigenspaces and uses elementary maps to define $t$. This needs only the splitting by signs. In particular the coordinate projection $\Pi$ from Section~\ref{sec:explicit} is unnecessary.
+
+In Lemma~\ref{lem:third} each pair of basis vectors now gives at most $2l$ contractions in a block. The rank needed for extension from $Q$ to $T$ is bounded by
+\[
+ \sum_j\left(d_j-\binom{s_j-2l+2}3\right)=O(S^3)<y .
+\]
+The local argument uses the surjective projection $U\to X_j^l$ and considers one ordered pair of indices at a time. Thus there are $l^2$ choices, each contributing at most $d_j$, giving $\dim G_3\le l^2D$.
+
+For Lemma~\ref{lem:fourth} take a single projection in each group onto $l$ copies of the largest $X_j$ in the group, followed by coordinate truncations for smaller blocks. These projections can be jointly surjective with nonzero common kernel since $gl\max_j s_j=O(S)<b$. The cubic coordinates alone give the $lb$ independent vectors since $\dim Z_j>lb$. The rank and support properties of $\cC$ persist, so the specialization with a fixed column basis is valid. Comparison on any pair of local indices again gives a scalar, and the pure cubic residuals vanish on the local kernel. The common kernel argument gives \eqref{eq:glue} for $1\le h,l'\le l$ with a single $F$ on $W$. Subtracting these scalar terms leaves maps into $\cC$ whose values on one-group inputs vanish by the deletion test. Such inputs span $U$. Thus $\dim G_4\le\dim\EE_2=r^3-2r$. Finally $\iota$ in Lemma~\ref{lem:fifth} is injective for the same reason as before, giving $G_5=0$.
+
+Let $M=K\otimes_R K$. By \eqref{eq:gr} these estimates give
+\[
+ \dim M\le b^2+l^2D+r^3-2r,\qquad
+ \dim M/\m M=b^2 .
+\]
+For every allowed $t$, multiplication by $Q$ and $P$ shows
+$\pi(\m M)=\m J=\cV\oplus J_4$. The latter has dimension $l^2D+r^3-2r$, so $\dim M=b^2+l^2D+r^3-2r$ and $\m M\to\m J$ is an isomorphism. In particular $\ker\pi$ and $\operatorname{coker}\pi$ are killed by $\m$. Reducing the product modulo these radicals gives $(m_2,m_3\bmod\cV)$ on $U^{\otimes2}$. Since $m_2$ is onto, the kernel and cokernel of this combined map are those of the restricted correction $A_+\oplus A_-$. By Lemma~\ref{lem:criterion} we obtain
+\begin{equation}\label{eq:tworanks}
+ \begin{aligned}
+ \dim\Ext^1_R(E,R)&=\sum_{\epsilon=\pm}(c_\epsilon-\rank A_\epsilon),\\
+ \dim\Ext^2_R(E,R)&=\sum_{\epsilon=\pm}(k_\epsilon-\rank A_\epsilon).
+ \end{aligned}
+\end{equation}
+Both extension modules are semisimple. All preliminary rank conditions involve the labels, $u_j$ and $\eta_j$ alone. Choose them at a common rational point over the given infinite field first, and then choose the ranks of the two matrices by linear extension of the desired pairings.
+
+\subsection{Integer realization}
+
+Here is a choice of sizes allowing independent, bounded changes in $e$ and $L$. Set
+\begin{equation}\label{eq:balancedtype}
+ \begin{aligned}
+ b&=r(r-1)(r-2)S^2,\qquad e_0=\frac{b(b+1)}{r(r-2)},\\
+ L_0&=\frac{r b^2-(r^2-2r-2)b}{(r-1)(r-2)}
+       =A S^4-B_0 S^2 ,
+ \end{aligned}
+\end{equation}
+where $A=r^3(r-1)(r-2)$ and $B_0=r(r^2-2r-2)$. These are positive integers with $A>B_0$. Use initially the following multiset of block sizes.
+\[
+\begin{array}{c|ccc}
+ s_j&S&S+1&S+2\\\hline
+ \text{multiplicity}&(A-B_0)S&(4A+2B_0)S&(A-B_0)S
+\end{array}
+\]
+Then $N=6AS$, and $\sum_j\binom{s_j}3=L_0$ since the second forward difference of $\binom S3$ is $S$. For any fixed integers $h_0,h_1$, take
+\[
+                 e=e_0+h_0,\qquad L=L_0+h_1 .
+\]
+Realize each unit increase of $L$ by replacing one block of size $S$ and three of size $S+2$ by three of size $S+1$ and one of size $S+3$. For each unit decrease replace three of size $S$ and one of size $S+2$ by one of size $S-1$ and three of size $S+1$. The third forward difference of $\binom S3$ is one, proving both assertions. There are enough blocks for large $S$. These changes preserve $N$ and give the required growth with $D=L+f$, $f=O(S^3)$ and $D/y\to r^2/(r-1)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+Write $d_\pm=c_\pm-k_\pm$. From \eqref{eq:rect} we find
+\[
+ \begin{aligned}
+ d_++d_-&=(r^3-2r)e-r^2 b-(r-1)^2L-b^2,\\
+ d_+-d_-&=r^2e-(r+1)b-(r-1)L .
+ \end{aligned}
+\]
+Both expressions vanish at $(e_0,L_0)$. Thus the square matrices may both be taken invertible, giving the desired vanishings in each type $r$ for Loewy length five. Tensoring with $k[x]/(x^{h-4})$ as in Section~\ref{sec:explicit} supplies every larger Loewy length. The lower bounds are the type-two argument and Proposition~\ref{prop:short}.
+
+For the prescribed extension lengths put $\Delta=a_1-a_2$. For an integer $v$ independent of $S$, choose
+\[
+ h_0=-r\Delta+(r-1)^2v,\qquad
+ h_1=-(r+1)^2\Delta+r(r^2-2)v .
+\]
+Direct substitution gives
+\[
+ d_++d_-=\Delta,\qquad
+ d_+=\frac{r(r-1)}2\big(\Delta-(r-2)v\big).
+\]
+We need $-a_2\le d_+\le a_1$. When $r-2$ divides $\Delta$, in particular when $r=3$, choose $v=\Delta/(r-2)$ so that $d_+=0$. Otherwise the possible $d_+$ form an arithmetic progression of step $r(r-1)(r-2)/2$. The interval contains a representative if $a_1+a_2+1$ is at least this step.
+
+Set $a_{1,+}=\max(d_+,0)$ and $a_{2,+}=\max(-d_+,0)$, and put $a_{i,-}=a_i-a_{i,+}$. These numbers are nonnegative and satisfy $a_{1,\epsilon}-a_{2,\epsilon}=d_\epsilon$ for both signs. Since $k_\epsilon\sim b^2/2$, we can take
+\[
+                  \rank A_\epsilon=k_\epsilon-a_{2,\epsilon}
+                                     =c_\epsilon-a_{1,\epsilon}
+\]
+for large $S$. Equation~\eqref{eq:tworanks} proves the assertion. In type three the simpler changes $h_0=\Delta$, $h_1=5\Delta$ give exactly this choice with $d_+=0$.
+
+For a finite ground field work over its algebraic closure. All data, including bases and the chosen pairings, are defined over some finite extension. Ranks and dimensions descend to that extension. The restriction of scalars argument in Remark~\ref{rem:odd} preserves the dual module, and hence both Ext modules as modules over the same ring. This proves the finite-field assertion as well.
+\end{proof}
+
+\subsection*{A numerical check with unequal lengths}
+
+The rectangular argument also gives short descriptions of examples where just one of the two groups vanishes and the other is simple. Use the original $63$ labels and $b=1323$. For any integer $z$ with $-2\le z\le2$, put $u=5\max(z,0)$ and $v=5\max(-z,0)$. Take $e=583884+z$ and the following ordered sizes.
+\[
+\begin{array}{c|ccccc}
+ \text{size}&62&63&64&65&66\\ \hline
+ \text{multiplicity}&v&32-u-3v&3(u+v)&31-3u-v&u
+\end{array}
+\]
+Here $f=262014$, $D=2886846+5z$, $H=1750329+3z$ and $y=579915+z$. All size tests can be checked directly. Use ten groups of at most seven blocks, so the joint projection dimension is at most $1320<b$. Even on deleting the seven largest blocks the sum of the remaining $d_j-2b$ exceeds $4y$ by at least $67738$. Also $5y-D=12729$ and $\sum_j(d_j-\binom{s_j-2}3)=504125<y$. The local independence and quadratic product tests follow from $62\le s_j\le66$ and $\binom b2>3f$.
+
+Now $k_+=c_+=89784$, $k_-=612489$ and $c_-=612489+z$. Taking both matrices of maximal rank gives, by \eqref{eq:tworanks},
+\[
+ \dim R=2596231+4z,\qquad
+ \big(\dim\Ext^1_R(E,R),\dim\Ext^2_R(E,R)\big)
+       =\big(\max(z,0),\max(-z,0)\big).
+\]
+The explicit rational substitution \eqref{eq:integers} works with the indicated new dimension, since the degree and norm bounds hold with $s$ replaced by $66$. Thus the two cases $z=1,-1$ also give concrete tests of the distinction between the two degrees.
+
+In this five-member family the case $z=0$ has length $2\,596\,231$,
+distinct from the $2\,596\,297$ of the main example. For $z=1$ only
+$\Ext^1$ is nonzero and simple among the first two groups. For $z=-1$
+only $\Ext^2$ is nonzero and simple among them.
+
+\appendix
+\section{Two smaller examples}\label{app:small}
+
+The equal block sizes in the main example make the interpolation transparent. Here we give two reductions in size. The second uses a few small, exact rank certificates. Neither reduction is needed for Theorem~\ref{thm:main}.
+
+Allow $s$ to vary by block. With $s_j=\dim X_j$ put
+\[
+ d_j=s_j+\binom{s_j+2}3,\quad D=\sum d_j,\quad f=\sum s_j(s_j+1).
+\]
+Retain $e=b(b+1)/3$, $H=b^2$, $y=e-3b$, and $\alpha_j=(1,j,j^5)$. In both cases
+\[
+ D-f=\frac{b(3b-1)}2,\quad
+ \dim R=4+e+f+H,\quad \dim J=b^2+4D+21 .
+\]
+All the formulas for the multiplication table, including \eqref{eq:integers} with $n_0$ equal to the new length, are unchanged. We take the block and basis indices in increasing order. In particular they give concrete rational examples. To apply the proof one needs the rank assertions of Lemmas~\ref{lem:maps}, \ref{lem:quadrank}, \ref{lem:third} and \ref{lem:fourth}. We verify them below. The argument with the three coordinate maps $q_i$ and the degree-five argument are unchanged.
+
+\subsection{An example of length \texorpdfstring{966\,777}{966777}}
+
+Use $N=24,\ b=807$ and the following ordered list of sizes.
+\[
+  61\ (9\text{ times}),\qquad 62\ (4\text{ times}),\qquad
+  65\ (1\text{ time}),\qquad 66\ (10\text{ times}).
+\]
+Then $(e,f,H,y,D)=(217352,98172,651249,214931,1074642)$.
+Use six groups, four of sizes $(61,62,66,66)$, one of sizes $(61,61,66,66)$ and one of sizes $(61,61,61,65)$.
+Even after deleting a group, the remaining $20$ points suffice for the trace test with at most two inputs since its test polynomials in the parameter have degree at most $15$. The three-input test is required only with all points present. The minimum of the sums of $d_j-2b$ after deleting a group exceeds $4y$ by $776$, while $5y-D=13$. These give the required cyclic allocations. The rank proof for the product uses $\max s_j=66$ and the strict inequalities $\binom b2>3f$, $b-1>8\max s_j$. The rank in the proof for tensor degree three is at most $\sum_j(d_j-\binom{s_j-2}3)=188830<y$.
+
+In the degree-four specialization take in each group a common map to two copies of a vector space of dimension $\max s_j$ for that group, followed by the coordinate projections to the required local sizes. The sum of the six target dimensions is $790<b$. Thus the joint map can be taken surjective, with nonzero kernel, and the support argument works on four blocks at a time. This proves both vanishings for this second choice of parameters.
+
+\subsection{An example of length \texorpdfstring{224\,797}{224797}}\label{app:eight}
+
+Take $N=8,\ b=387$ and sizes $(60,60,60,60,60,60,47,27)$. The data are
+\[
+\begin{array}{r|r}
+ (d_1,\ldots,d_8)&(37880,37880,37880,37880,37880,37880,18471,3681)\\
+ (e,f,H,y,D)&(50052,24972,149769,48891,249432)\\
+ (\dim(\ker m_2)^+,\dim(\ker m_2)^-)&(162,49719).
+\end{array}
+\]
+We verify the four changes to the proof. For the support assertion about $\cC$ we now use a different argument in degree four, so no deletion of nine blocks is required.
+
+\paragraph{Interpolation.}
+For $a=0,1,2,3$, the matrices evaluating on all eight points have ranks $3,8,21,54$. The following descriptions specify the two further matrices needed and give a short exact certificate for all six ranks. Use ordinary Kronecker products of rows, with rightmost index varying fastest. For the first four matrices use, in order of $j$ and then lexicographic order of $(h_1,\ldots,h_a)$, the rows
+\[
+   \alpha_j\otimes l_{jh_1}\otimes\cdots\otimes l_{jh_a}.
+\]
+Here vectors are written as their coordinate rows. For the last two matrices use the rows
+\[
+   l\otimes\alpha_j\otimes l_{jh}\otimes l_{jl'},
+   \qquad h,l'\in\{1,2\}.
+\]
+For $j=1,\ldots,5$ use both $l=l_{j1},l_{j2}$ in that order. For $j=6,7,8$ use the single vector $l=l_{j1}+2^{j-1}l_{j2}$. The final matrix omits $j=7,8$. Order the rows first by $j$, then by the choice of $l$, then by $(h,l')$. Modulo $1000003$ the ranks and determinants of the selected minors, with row and column order as selected, are
+\[
+\begin{array}{c|rrrrrr}
+ \text{rank}&3&8&21&54&52&44\\
+ \text{determinant}&180&617856&686322&22646&783759&874620 .
+\end{array}
+\]
+For reproducibility, the following is the entire elimination rule, in the prime field. The accompanying script \texttt{check\_eight.js} also records the row and column lists.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{verbatim}
+pivots = []
+det = 1
+for row in input_rows:
+    for col, pivot_row in pivots:
+        row = row - row[col] * pivot_row
+    if row != 0:
+        col = first_nonzero_index(row)
+        det = det * row[col]
+        pivots.append((col, row / row[col]))
+\end{verbatim}
+\end{minipage}\par\noindent
+The modulus is prime by trial division up to its square root. Nonzero minors give lower bounds over the rationals. For the first four matrices the trace spaces give matching upper bounds, and the last two have full row rank.
+
+The proof of Lemma~\ref{lem:maps} on $Q_0$ now uses the first four ranks. The injectivity of $\Phi_0,\Phi_1$ on $Y$ modulo the $A_j$ follows by cycling as before, since $\sum_j(d_j-2b)=243240\ge4y$ and every $d_j<y$. This proves the dimensions and the intersection assertion used for $\cC$.
+
+For surjectivity of $\rho_2$ we must cover $D-5y=4977$ additional coordinate rows, each with its four tensor entries. Specialize $382$ basis vectors of $U$ separately. For each, reserve $13$ previously unused rows in the $T_j$, with the distribution of $l$ in the fifth matrix above, taking two at each of the first five points and one at each remaining point. In each such row prescribe the component of this basis vector under $u_j$ to be $l$, and the components of all other basis vectors to be zero. For one further basis vector use $11$ rows as in the sixth matrix. The two ranks $52,44$ show that $Q_0$ covers the entire output on these rows. Set the $Y$ map to zero on the reserved rows. The remaining counts in the eight blocks are
+\[
+ (37114,37114,37114,37114,37114,37497,18089,3299).
+\]
+They sum to $5y$ and each is below $y$. Cyclic allocation on them gives surjectivity by Lemma~\ref{lem:five}. This is a separate specialization for surjectivity only. The lifting argument for \eqref{eq:inj} is unchanged.
+
+\paragraph{The rank estimate for the quadratic product.}
+The following refinement of Lemma~\ref{lem:quadrank} is convenient. For this test only, restrict $Z_j$ to the copy of $X_j$ whose elements, indexed by $h\in X_j$, are
+\[
+ z_h(a,c,d')=(h,a)(c,d')+(h,c)(a,d')+(h,d')(a,c)
+\]
+with the standard dot product in the chosen basis. The induced map on the mixed products corresponds on symmetric matrices to $A\mapsto 2A+\tr(A)I$, invertible in characteristic zero. Thus the restricted product still spans every $P_j$. On the two copies of $X_j\otimes L_j$ a form of symmetry $\varepsilon=+1$ or $-1$ has a matrix
+\[
+ \begin{pmatrix}P'&Q'\\ Q'&0\end{pmatrix},
+ \qquad (P')^{\mathsf T}=\varepsilon P',\quad
+ (Q')^{\mathsf T}=\varepsilon Q'.
+\]
+The equality of the mixed blocks uses the symmetry of $z_h(a,c,d')$ in $h,a$. Write $m=2s_j,\ q=\rank Q'$ and $l=\rank(P'|_{\ker Q'})$, where restriction means restriction of the bilinear form. Solving for the kernel gives the full rank $r_j=2q+l$, because the first component must be in $\ker Q'$ and in the radical of the restriction, and then the second component is determined modulo $\ker Q'$.
+
+A matrix of symmetry $\varepsilon$ and rank $q$ on $m$ variables has at most $mq-q(q-\varepsilon)/2$ parameters, by choosing independent columns as before and accounting for their principal submatrix. Over the field of $Q'$ we may choose coordinates adapted to $\ker Q'$. The entries of $P'$ outside the restriction are unrestricted for an upper bound, and on the restriction use the same rank estimate. The resulting sum for $P',Q'$ is
+\[
+ m r_j-\frac{r_j^2+l^2}4+\frac{\varepsilon r_j}2.
+\]
+Consequently the transcendence degree of $\xi$ is at most
+$2s_{\max}r-r^2/(4N)+\varepsilon r/2$ by Cauchy--Schwarz, where $s_{\max}=60$. It is also at most $3f$ or $f$ according to the sign.
+
+For a symmetric form one may count the extra self-pairing condition on each new independent isotropic column. Indeed on the orthogonal complement of an isotropic space of dimension $i<a$, the restricted form has rank $r-2i>0$, so its quadratic polynomial is nonzero. Thus the loss of transcendence degree is at least
+$(b-a)(r-a)+a(a+\varepsilon)/2$. For $r\ge2b$ this is at least $b(b+\varepsilon)/2$ for integer $a\le b$, exceeding $3f$ or $f$ respectively. For $r<2b$ it is at least
+$br/2-r^2/8+\varepsilon r/4$, by setting $a=r/2$ in the decreasing range. This strictly exceeds the preceding rank bound since
+\[
+ 8s_{\max}+1=481<b+2b/N=483.75 .
+\]
+The same contradiction as in Lemma~\ref{lem:quadrank} gives surjectivity for this test family and hence for the generic unrestricted maps.
+
+\paragraph{Tensor degree three.}
+The required inequality is
+$\sum_j(d_j-\binom{s_j-2}3)=47806<y$. The rest of Lemma~\ref{lem:third} applies verbatim with varying $s_j$.
+
+\paragraph{Tensor degree four.}
+Use \eqref{eq:bal4} and its comparison in the first component of $P_j$. After subtracting the local maps in \eqref{eq:scalars} the residuals have the form
+\[
+   \Delta_{jh}(v)=\sum_l Z_{jhl}(x_{jl}(v),-,-,-)
+\]
+where $Z_{jhl}$ are symmetric four-linear forms on $X_j$. To check this, the local vanishing proved after \eqref{eq:scalars} first gives factorization through $(x_{j1},x_{j2})$. Write a component of the resulting linear map as a four-linear form, symmetric in the last three slots. For inputs supported in single local components, the second component of \eqref{eq:bal4} equates this form to the primed one with the first two slots interchanged. Thus it is symmetric also in the first, third and fourth slots, proving full symmetry. The primed residuals are determined by the same forms.
+
+We give a specialization forcing these residuals to vanish. In block $j$, distribute the $s_j$ coordinates as equally as possible among three colors indexed by $\mathbb Z/3$. Mark the unordered cubic triples of a single color, and those with two entries of color $i$ and one of color $i-1$. Every multiset of four indices contains a marked triple. If no color occurs three times, the multiplicities are $2+2$ or $2+1+1$, both of which provide such a triple. The numbers of marked coordinates are $17220$ for each of the six large blocks and $8448,1710$ for the last two. Choose $A_j=X_j\oplus Z_j'$ of dimension $2b$, where $Z_j'$ is spanned by $2b-s_j$ selected unmarked coordinate vectors. There are enough since the number marked is at most $d_j-2b$. We can prescribe these $A_j$ while keeping
+$\ell_j=(x_{j1},x_{j2}):U\to X_j^2$ independently generic. Indeed the resulting map from $U\otimes L_j^\vee$ to $X_j$ is onto, and the cubic coordinates can map its kernel isomorphically onto $Z'_j$.
+
+Now specialize $\eta$ after projection modulo the $A_j$. In the eight quotients with dimensions $r_j=d_j-2b$, select respectively
+\[
+ (t_j)_j=(21000,21000,21000,21000,21000,21000,15000,2028)
+\]
+coordinate rows, including all the marked ones. Assign the selected rows cyclically to $23838$ labels of $Y$, and the remaining rows cyclically to its other $25053$ labels. These two lists have lengths $6\cdot23838$ and $4\cdot25053$. Within a block no label repeats, since $t_j\le23838$ and $r_j-t_j\le25053$. Every label thus occurs on six or four distinct blocks. This gives the injectivity for $\Phi_0,\Phi_1$ modulo $A_j$ used to compute the dimension and intersection of $\cC$.
+
+Consider a label with six rows. Modulo the $A_j$, membership in $\cC$ at these rows means membership in the image of
+$\EE_1\to\bigoplus_{j\text{ in the label}} L_j^\vee$.
+The cokernel is four-dimensional. In it the maps $p_j$ from each $L_j^\vee$ are injective with any two images complementary since evaluation on the other four blocks is an isomorphism by Lemma~\ref{lem:five}.
+
+The scalar terms in \eqref{eq:scalars} disappear modulo $A_j$. For any of the selected rows, the two residual coefficients give a linear map $C_j:X_j^2\to L_j^\vee$ applied to $\ell_j(v)$. Thus the six maps for a label satisfy
+\[
+        \sum_{j\text{ in the label}} p_j C_j\ell_j=0.
+\]
+For generic $\ell_j$ this equation in the $C_j$ is injective. Pair the six blocks in three pairs. For a rank witness give each pair a separate subspace of $U$ of dimension $2\max_j s_j=120$. This uses $360\le b$ coordinates. For each member of a pair, choose $\ell_j$ onto on the subspace assigned to that pair and zero on the other two and on the remaining coordinates. On each pair the two images in the cokernel are complementary, so both maps $C_j$ must vanish. This proves an open rank condition for each label separately. They hold simultaneously for the generic $\ell_j$ of our specialization.
+
+Hence every marked coordinate of every residual vanishes on all inputs. Since the maps $\ell_j$ are onto and every quadruple contains a marked triple, all the $Z_{jhl}$ are zero. The maps $L,L'$ therefore consist only of the scalar parts. At any nonzero $v_0$, use the intersection with $\bigoplus A_j\otimes L_j^\vee$ exactly as in \eqref{eq:glue} to obtain the bound $21$. Here no common kernel of the $\ell_j$ is needed. The dimension of $\cC$ is unchanged, so the specialization argument of Lemma~\ref{lem:fourth} applies. This completes the verification of the eight-block example, for which $\dim J=1\,147\,518$.
+
+\paragraph{Research provenance and status.}
+Augenstern initiated and coordinated this independent project and manages its
+publication. GPT via OpenAI Codex led the mathematical exploration, constructed
+the counterexample, developed the proofs, formalized the main example in Lean
+and drafted the manuscripts. A separate Codex session audited the mathematics
+and formalization, revised the manuscripts and prepared the release.
+The organizer has yet to master and check every step independently.
+The AI audit does not constitute human peer review. No OpenAI endorsement
+or institutional authorship is implied. Contact the project through GitHub Issues.
+
+\smallskip\noindent
+The original text and \LaTeX{} source are offered under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+to the extent of the project's rights. Third-party material retains its own terms.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{ABS}
+L. L. Avramov, R.-O. Buchweitz and L. M. \c{S}ega,
+\emph{Extensions of a dualizing complex by its ring: commutative versions of a conjecture of Tachikawa},
+J. Pure Appl. Algebra \textbf{201} (2005), 218--239.
+\href{https://arxiv.org/abs/math/0208172}{arXiv:math/0208172}.
+
+\bibitem{BM}
+B. B\"ohmler and R. Marczinzik,
+\emph{Tor and Ext vanishing results for commutative Artinian rings},
+\href{https://arxiv.org/abs/2608.09701}{arXiv:2608.09701}, 2026.
+
+\bibitem{CGIM}
+A. Cerminara, R. Gondim, G. Ilardi and F. Maddaloni,
+\emph{Lefschetz properties for higher order Nagata idealizations},
+\href{https://arxiv.org/abs/1807.06415}{arXiv:1807.06415}.
+
+\bibitem{HSV}
+C. Huneke, L. M. \c{S}ega and A. Vraciu,
+\emph{Vanishing of Ext and Tor over Cohen--Macaulay local rings},
+Illinois J. Math. \textbf{48} (2004), 295--317.
+\href{https://arxiv.org/abs/1409.1141}{arXiv:1409.1141}.
+
+\bibitem{MR}
+S. K. Masuti and M. E. Rossi,
+\emph{Artinian level algebras of socle degree 4},
+\href{https://arxiv.org/abs/1701.03180}{arXiv:1701.03180}.
+
+\bibitem{MP}
+R. M. Mir\'o-Roig and J. P\'erez,
+\emph{Betti numbers of full Perazzo algebras},
+\href{https://arxiv.org/abs/2501.12303}{arXiv:2501.12303}.
+\end{thebibliography}
+\end{document}

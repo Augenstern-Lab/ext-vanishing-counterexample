@@ -1,0 +1,10 @@
+cff-version: "1.2.0"
+message: "Cite this software by project name and version. Augenstern is the Experiment Organizer & Project Maintainer. Contact via GitHub Issues. Original software is Apache-2.0. The reports and original research documentation are CC BY 4.0."
+type: "software"
+title: "ext-vanishing-counterexample"
+version: "0.1.0"
+authors: [{"name": "ext-vanishing-counterexample project"}]
+contact: [{"alias": "Augenstern"}]
+license: "Apache-2.0"
+abstract: "Independent AI Mathematics Research Project. A Lean 4 counterexample to the n=2 question in the first uniform vanishing bound conjecture of Böhmler and Marczinzik, Section 4. GPT via OpenAI Codex led the mathematical exploration, counterexample construction, proofs, Lean formalization and manuscript preparation. A separate Codex session audited and revised the work and prepared the release. The organizer has not independently mastered or checked every step. Independent human expert review pending. No peer review or OpenAI endorsement is claimed."
+keywords: ["commutative algebra", "canonical module", "Ext", "Lean 4"]
